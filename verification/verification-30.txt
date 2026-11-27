@@ -1,0 +1,3 @@
+All twelve labeled size totals agree with an independent cyclic transfer.
+212414 orbits, 19 survivors; all are saturated and all 19 exact covers fail.
+Eleven colors are necessary at width 30.

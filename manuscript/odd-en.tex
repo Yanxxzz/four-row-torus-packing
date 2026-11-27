@@ -1,0 +1,114 @@
+\section{A ten-color obstruction at odd circumferences}\label{sec:odd}
+\begin{theorem}\label{thm:odd}
+For odd $q\ge11$, $\mathcal A_{10}(G_q)=\varnothing$. In particular, $f(q)=11$ for every odd $q\ge25$.
+\end{theorem}
+\begin{proof}
+Suppose $c\in\mathcal A_{10}(G_q)$. Extend its first class to a maximal independent set as in Section~\ref{sec:finite}, then lift it by \eqref{eq:lift}. Let $S_j$ be the rows occupied by color one in column $j$. A double column has $|S_j|=2$ and mask $5$ or $\mathtt a=10$.
+
+In six successive columns let $n_i$ be the multiplicity of label $i$. Without a double column, $n_1\le6$. Each column has at most one two. Twos in three consecutive columns would have row indices $r,r+2,r$, placing the extreme vertices at distance two. Thus each triple of columns contains at most two twos. For $i\ge3$, equal labels have row distance at most two and column separation at least $i-1$. Hence
+\[
+ \begin{gathered}
+ n_2\le4,\qquad n_i\le1+\Big\lfloor\frac{5}{i-1}\Big\rfloor\quad(3\le i\le10),\\
+ 24=\sum_{i=1}^{10}n_i\le 6+4+(3+2+2+2+1+1+1+1)=23 .
+ \end{gathered}
+\]
+Every six-column window therefore contains a double, so successive double columns are at distance $d\le6$. Put $\epsilon(5)=0,\epsilon(\mathtt a)=1$, and define their phase by $\phi(j)=j+\epsilon(m_j)\pmod2$, where $m_j$ is the column mask. Since $m_{j+q}=m_j$ and $q$ is odd, 
+\[
+ \phi(j+q)=\phi(j)+1\pmod2 .
+\]
+Some successive doubles must then have different phases. Rotate the rows to make the left mask $5$. The right mask is $5$ for odd $d$ and $\mathtt a$ for even $d$. Enumerate $\{0,1,2,4,8\}^{d-1}$ between them, imposing disjointness on neighbors and the domination equality in \eqref{eq:mask} on interior columns. Taking the lexicographically least representative $\operatorname{can}$ under row rotations, row reflections and word reversal gives 
+\[
+\begin{array}{c|cccccc}
+ d&1&2&3&4&5&6\\ \hline
+ w_d&\text{--}&\mathtt{50a}&\mathtt{5285}&\text{--}&\mathtt{528285}&\mathtt{528141a}
+\end{array}
+\]
+\begin{figure}[htbp]\centering
+\phasefigure
+\caption{First-color vertices (dots) of $w_2,w_3$. Shaded cells have $r+j\equiv0\pmod2$.}\label{fig:phase}
+\end{figure}
+
+Figure~\ref{fig:phase} shows the first class of $w_2,w_3$. For any word $w$, let $U=U(w)$ be its vacancies and $K=\{2,\ldots,10\}$. Using the open-window distance $d_\infty$, put
+\[
+ \mathcal K_i(w)=\max_{\subseteq}\{S\subseteq U\mid
+ d_\infty(u,v)>i\ \text{for all }u\ne v\in S\}.
+\]
+Each admissible class extends to a maximal one. Conversely, from a cover assign each vacancy any one of its covering colors. Completion is thus decided by the following recurrence, choosing any $i\in J\ne\varnothing$ at each step.
+\begin{align}
+ F_w(V,\varnothing)&=\mathbf1_{\{V=\varnothing\}},\notag\\
+ F_w(V,J)&=\bigvee_{S\in\mathcal K_i(w)} F_w(V\setminus S,J\setminus\{i\}),\notag\\
+ \operatorname{cov}(w)&=F_w(U,K),\notag\\
+ \operatorname{cov}(w)=1&\iff \exists(S_i)_{i\in K}\in\prod_{i\in K}\mathcal K_i(w):
+                      \ \bigcup_{i\in K}S_i=U .
+ \label{eq:local-cover}
+\end{align}
+Write $a_i(w)=\max_{S\in\mathcal K_i(w)}|S|$. Enumerating these sets gives the following two strict capacity deficits. The maximum in the second line ranges over $S_i\in\mathcal K_i(w_5)$. 
+\[
+\begin{aligned}
+ \sum_{i=2}^{10}a_i(w_6)&=5+3+2+2+2+1+1+1+1=18<19=|U(w_6)|,\\
+ \max\Big|\bigcup_{i=2}^6 S_i\Big|+\sum_{i=7}^{10}a_i(w_5)&=11+4=15<16=|U(w_5)|.
+\end{aligned}
+\]
+For the remaining $d=2,3$ put $\mathcal C=\{0,1,2,4,5,8,\mathtt a\}$. Let $P(w)$ mean that adjacent masks are disjoint and interior columns satisfy domination. Extend one column on each side by 
+\begin{align}
+ \mathcal S_{d,0}&=\{w_d\},\notag\\
+ \mathcal B_{d,t+1}&=\{\operatorname{can}(awb)\mid w\in\mathcal S_{d,t},\
+                    a,b\in\mathcal C,\ P(awb)\},\notag\\
+ \mathcal S_{d,t+1}&=\{z\in\mathcal B_{d,t+1}\mid\operatorname{cov}(z)=1\}.
+ \label{eq:odd-extend}
+\end{align}
+\begin{table}[htbp]\centering
+\caption{Candidate and completion counts from \eqref{eq:local-cover} and \eqref{eq:odd-extend}.}\label{tab:odd-window}
+\begin{tabular}{lrrrr}\toprule
+$t$&1&2&3&4\\\midrule
+$\bigl(|\mathcal B_{2,t}|,|\mathcal S_{2,t}|\bigr)$&$(6,6)$&$(16,9)$&$(46,3)$&$(11,0)$\\
+$\bigl(|\mathcal B_{3,t}|,|\mathcal S_{3,t}|\bigr)$&$(10,9)$&$(21,12)$&$(79,5)$&$(15,0)$\\\bottomrule
+\end{tabular}
+\end{table}
+Write $w\preceq z$ if the first-color set of $w$ is contained in that of some symmetry image of $z$. Recoloring the added vertices with one takes a completion of $w$ to a completion of $z$. Let $T_d$ consist of the representatives listed under $d$ in Table~\ref{tab:sat}. Final-round containment and the covering recurrence give, respectively, 
+\[
+ \begin{aligned}
+ &\forall w\in\mathcal B_{d,4}\quad\exists z\in T_d:\ w\preceq z,\qquad
+ \max_{z\in T_d}\operatorname{cov}(z)=0,\\
+ &\max_{w\in\mathcal B_{d,4}}\operatorname{cov}(w)
+ \ \le\ \max_{z\in T_d}\operatorname{cov}(z)=0
+ \quad\Longrightarrow\quad \mathcal S_{d,4}=\varnothing \quad(d=2,3).
+ \end{aligned}
+\]
+Restricting the cylinder coloring to these $d+1+2\cdot4\le12$ columns would give a completion, a contradiction. Thus $f(q)\ge11$ for odd $q\ge11$. For $q\ge25$, \eqref{eq:upper} also gives $f(q)\le11$.
+\end{proof}
+
+\subsection{Independent SAT cross-check}\label{sec:sat}
+For $u\in U(w)$ and $i\in K$ let $x_{u,i}=1$ mean that $u$ receives $i$. The three clause families impose a label at each vacancy, uniqueness of its label and the distance rule.
+\begin{equation}
+\begin{aligned}
+ \Phi_1&=\bigwedge_{u\in U}\bigvee_{i\in K}x_{u,i},&
+ \Phi_2&=\bigwedge_{\substack{u\in U\\i,j\in K,\,i<j}}
+                   (\neg x_{u,i}\vee\neg x_{u,j}),\\
+ \Phi_3&=\bigwedge_{\substack{\{u,v\}\in\binom U2,\ i\in K\\ d_\infty(u,v)\le i}}
+                   (\neg x_{u,i}\vee\neg x_{v,i}),&
+ \Phi_w&=\Phi_1\land\Phi_2\land\Phi_3 .
+\end{aligned}\label{eq:local-sat}
+\end{equation}
+\[
+ \begin{gathered}
+ \operatorname{cov}(w)=1\iff\Phi_w\ \text{is satisfiable},\\
+ N_{\mathrm{var}}=9|U|,\qquad
+ N_{\mathrm{cl}}=37|U|+\sum_{\{u,v\}\in\binom U2}
+                  \big|\{i\in K:d_\infty(u,v)\le i\}\big|.
+ \end{gathered}
+\]
+\begin{table}[htbp]\centering\small
+\caption{Direct CaDiCaL results for \eqref{eq:local-sat}. UNSAT denotes unsatisfiability.}\label{tab:sat}
+\begin{tabular}{clrrrl}\toprule
+$d$&$w\in T_d$&$|U|$&$N_{\mathrm{var}}$&$N_{\mathrm{cl}}$&Result\\\midrule
+2&\texttt{5a5a50a5a5a}&24&216&2628&UNSAT\\
+ &\texttt{14a5a05a5a5}&26&234&2965&UNSAT\\
+ &\texttt{14a5a05a528}&28&252&3304&UNSAT\\\addlinespace
+3&\texttt{5a5a5285a5a5}&26&234&2906&UNSAT\\
+ &\texttt{14a5a14a5a5a}&28&252&3242&UNSAT\\
+ &\texttt{14a5a41a5a5a}&28&252&3242&UNSAT\\
+ &\texttt{14a5a14a5a14}&30&270&3578&UNSAT\\
+ &\texttt{14a5a41a5a14}&30&270&3578&UNSAT\\\bottomrule
+\end{tabular}
+\end{table}

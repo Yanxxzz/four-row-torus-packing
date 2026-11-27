@@ -1,0 +1,3 @@
+q=11 5a5a5a5a5a0 anchored words 10
+q=11 5a5a5a5a528 anchored words 18
+q=23 370 candidate orbits; 2 survive with 48 vacancies and capacities (12, 10, 6, 5, 4, 3, 2, 2, 2, 2)

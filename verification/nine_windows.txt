@@ -1,0 +1,15 @@
+Legal column words of lengths 1 through 9: 3136 855120 10202520 16799040 12301920 9120576 4963712 2103568 1106992
+Round 1: 93216 windows, 25824 checkerboard
+Round 2: 11344 windows, 4768 checkerboard
+Round 3: 3680 windows, 2976 checkerboard
+Round 4: 2144 windows, 1952 checkerboard
+Round 5: 1696 windows, 1696 checkerboard
+Round 6: 1440 windows, 1440 checkerboard
+Round 7: 1248 windows, 1248 checkerboard
+Round 8: 1120 windows, 1120 checkerboard
+Round 9: 992 windows, 992 checkerboard
+Round 10: 800 windows, 800 checkerboard
+Round 11: 800 windows, 800 checkerboard
+Every periodic nine-coloring has a full color-1 checkerboard.
+Components 32, size/arcs/period/trace(M^16)/factor: 16 16 16 16 1
+Components 8, size/arcs/period/trace(M^16)/factor: 36 40 16 64 4

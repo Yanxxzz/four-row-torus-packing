@@ -1,0 +1,27 @@
+\clearpage\section{分类与最小最终周期}
+\begin{proof}[定理~\ref{thm:classification} 的证明]
+对 $3\le q\le19$，式~\eqref{eq:finite-decision} 与对应的构造已给出表~\ref{tab:small} 的各项。对 $20\le q\le30$，余下的上下界按下表配对。表中每个上界都有四行矩阵作证，下界所列的 $k$ 表示已排除 $\mathcal A_k(G_q)$。
+\begin{center}\small
+\begin{tabular}{@{}lclc@{}}\toprule
+$q$&排除的 $k$&下界依据&$f(q)$\\\midrule
+$20,24,26,28$&9&定理~\ref{thm:nine}&10\\
+$21,22,25,27$&10&\eqref{eq:finite-decision}&11\\
+$23$&11&\eqref{eq:exact-cover}&12\\
+$29$&10&定理~\ref{thm:odd}&11\\
+$30$&10&\eqref{eq:exact-cover}&11\\\bottomrule
+\end{tabular}
+\end{center}
+对 $q\ge31$，由式~\eqref{eq:old-lower}、\eqref{eq:upper} 和定理~\ref{thm:nine}、\ref{thm:odd}，分别有
+\[
+ \begin{array}{rcl}
+  2\nmid q &\Longrightarrow& 11\le f(q)\le11,\\
+  16\mid q &\Longrightarrow& 9\le f(q)\le9,\\
+  2\mid q,\ 16\nmid q &\Longrightarrow& 10\le f(q)\le10 .
+ \end{array}
+\]
+此式给出 $f(q+16)=f(q)$。若 $p>0$ 为任一最终周期，取足够大的 $s$ 使 $f(16s+p)=f(16s)$。于是
+\[
+ f(16s+p)=9\ \Longrightarrow\ 16\mid(16s+p)\ \Longrightarrow\ 16\mid p .
+\]
+故最小最终周期为 $16$。若某一周期律从 $q\le30$ 起成立，则 $f(30)=f(30+p)$。然而 $16\mid p$ 意味着 $30+p\ge46$ 且 $30+p\equiv14\pmod{16}$，故 $11=f(30)\ne f(30+p)=10$。最早起点遂为 $31$。
+\end{proof}

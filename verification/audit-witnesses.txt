@@ -1,0 +1,2 @@
+PASS: all 28 typeset finite entries agree with the checked table.
+PASS: all 254 circumferences from 3 through 256 match the formula and have a distance-checked witness.

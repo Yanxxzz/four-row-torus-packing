@@ -1,0 +1,105 @@
+\section{有限周长的下界}\label{sec:finite}
+\subsection{容量与覆盖递推}
+给定 $U\subseteq V_q$，定义颜色 $i$ 的容许点集族和容量
+\[
+ \mathcal P_i(U)=\{S\subseteq U\mid d_q(x,y)>i\ \text{对所有 }x\ne y\in S\},
+ \qquad \alpha_i(U)=\max_{S\in\mathcal P_i(U)}|S|.
+\]
+对 $v\in U$ 设 $L_i(v)=\{w\in V_q:d_q(v,w)>i\}$。对容许集按 $v\notin S$ 或 $v\in S$ 分类，得到
+\begin{equation}
+ \alpha_i(\varnothing)=0,\qquad
+ \alpha_i(U)=\max\{\alpha_i(U\setminus\{v\}),\,1+\alpha_i(U\cap L_i(v))\}.
+ \label{eq:cap}
+\end{equation}
+设 $I=c^{-1}(1)$，$N[I]$ 为 $I$ 的闭邻域。每次把 $v\notin N[I]$ 改为 $1$，$I$ 仍独立，其余色类只会缩小。故可取 $N[I]=V_q$。若 $\Delta=2+\lfloor q/2\rfloor$ 为直径，则 $i\ge\Delta$ 时每色至多占一个顶点。记
+\[
+ s=\max(0,k-\Delta+1),\qquad J=\{2,\ldots,\min(k,\Delta-1)\},\qquad
+ L=4q-s-\sum_{i\in J}\alpha_i(V_q).
+\]
+由 $4q\le |I|+s+\sum_{i\in J}\alpha_i(V_q)$ 可得 $|I|\ge L$。令 $C_s(U,J')$ 表示能用 $J'\subseteq J$ 的颜色及 $s$ 个单点名额填完 $U$。固定任意 $i\in J'\ne\varnothing$，有
+\begin{align}
+ C_s(U,\varnothing)&=\mathbf1_{\{|U|\le s\}},\notag\\
+ C_s(U,J')&=\bigvee_{S\in\mathcal P_i(U)}
+                C_s(U\setminus S,J'\setminus\{i\}),\label{eq:cover}\\
+ |U|>s+\sum_{j\in J'}\alpha_j(U)&\ \Longrightarrow\ C_s(U,J')=0.\notag
+\end{align}
+每个补全在第二式中选择其实际的 $i$ 色类，反之每个成功分支给出一个补全。以 $\Gamma_q$ 表示两坐标各自的平移及反射群。取如下轨道代表集
+\[
+ \mathcal I_{q,k}=
+ \{I\in\mathcal P_1(V_q)\mid N[I]=V_q,\ |I|\ge L\}/\Gamma_q .
+\]
+由于 $\Gamma_q$ 保持距离，完整的下界判据为
+\begin{equation}
+ \mathcal A_k(G_q)\ne\varnothing
+ \quad\Longleftrightarrow\quad
+ \bigvee_{I\in\mathcal I_{q,k}} C_s(V_q\setminus I,J)=1 .
+ \label{eq:finite-decision}
+\end{equation}
+
+\subsection{十一列的极值}
+设 $q=11,\ k=13$。式~\eqref{eq:cap} 在 $V_{11}$ 上给出
+\[
+ \Delta=7,\qquad s=7,\qquad
+ (\alpha_2,\ldots,\alpha_6)=(7,4,3,2,2),\qquad L=44-7-18=19.
+\]
+用 $S_j\subseteq\mathbb Z_4$ 记录 $I$ 在第 $j$ 列的行号，掩码 $m_j=\sum_{r\in S_j}2^r$。独立性与极大性分别给出
+\begin{align}
+ m_j\in\{0,1,2,4,8,5,10\},&\qquad S_j\cap S_{j+1}=\varnothing,\notag\\
+ S_{j-1}\cup S_j\cup(S_j-1)\cup(S_j+1)\cup S_{j+1}
+ &=\mathbb Z_4. \label{eq:mask}
+\end{align}
+$|I|\ge19>11$ 保证某列占两格。利用 $\Gamma_{11}$ 可固定 $m_0=5$。逐列枚举式~\eqref{eq:mask}，若前 $j$ 列已占 $w$ 格且 $w+2(11-j)<19$ 则舍去。首尾闭合后剩 $28$ 个词，分成下列两类，其中 $\mathtt a=10$，$U=V_{11}\setminus I$。
+\begin{center}\small
+\begin{tabular}{@{}lrrc@{}}\toprule
+代表词&固定首列后的词数&$|I|$&$(\alpha_i(U))_{i=2}^6$\\\midrule
+\texttt{5a5a5a5a5a0}&10&20&$(6,4,2,2,2)$\\
+\texttt{5a5a5a5a528}&18&20&$(6,4,2,2,2)$\\\bottomrule
+\end{tabular}
+\end{center}
+两类都满足下式，故十三色无解。
+\[
+ |I|+s+\sum_{i=2}^6\alpha_i(U)=20+7+6+4+2+2+2=43<44.
+\]
+以下矩阵按式~\eqref{eq:dist} 满足十四色条件，故 $f(11)=14$。
+\[\gridwitness\]
+
+\subsection{有限数表与饱和情形}
+对 $3\le q\le19$，取 $k$ 为表~\ref{tab:small} 中相应数值减一。式~\eqref{eq:finite-decision} 的右端均为 $0$。枚举的首色轨道数如下，达到表值的各个矩阵见 \texttt{finite-table.json}。
+\[
+\begin{array}{c|rrrrrrrrr}
+q&3&4&5&6&7&8&9&10&11\\
+|\mathcal I_{q,k}|&0&0&0&1&0&1&2&1&2\\[2pt]\hline
+q&12&13&14&15&16&17&18&19&\\
+|\mathcal I_{q,k}|&2&2&22&2&1&19&288&21&
+\end{array}
+\]
+其中 $G_4\cong Q_4$ 的值 $7$ 和 $G_{16}$ 的值 $9$ 已分别见文献~\cite[命题 7.2]{goddard} 和~\cite{jjj}。在 $k=10$ 时，$q=21,22,25,27$ 的首色轨道数依次为 $24,36,447,533$，全部不能补全，四个周长均有十一色矩阵。
+
+对 $q=23,30$，相应的排除检验均有 $s=0$。若 $U=V_q\setminus I$ 且 $\sum_{i\in J}\alpha_i(U)=|U|$，每种颜色都须达到容量。记 $\mathcal M_i=\{S\in\mathcal P_i(U):|S|=\alpha_i(U)\}$。此时 $C_0(U,J)=1$ 等价于方程组~\eqref{eq:exact-cover} 有解。
+\begin{equation}
+ \begin{aligned}
+ y_{i,S}&\in\{0,1\} &&(i\in J,\ S\in\mathcal M_i),\\
+ \sum_{S\in\mathcal M_i}y_{i,S}&=1 &&(i\in J),\\
+ \sum_{i\in J}\ \sum_{\substack{S\in\mathcal M_i\\v\in S}}y_{i,S}&=1 &&(v\in U).
+ \end{aligned}\label{eq:exact-cover}
+\end{equation}
+设 $\sigma(I)=\sum_{i\in J}\alpha_i(U)-|U|$。按式~\eqref{eq:cap} 筛选，再对 $\sigma=0$ 的代表解式~\eqref{eq:exact-cover}，所得计数为
+\[
+\begin{array}{cc|r|rr|r}
+q&k&|\mathcal I_{q,k}|&\#(\sigma>0)&\#(\sigma=0)&\#(C_0=1)\\\hline
+23&11&370&0&2&0\\
+30&10&212\,414&0&19&0
+\end{array}
+\]
+在 $q=23$ 的两类中，$(\alpha_i(U))_{i=2}^{11}=(12,10,6,5,4,3,2,2,2,2)$，合计 $48=|U|$。在 $q=30$ 时，全图的容量为
+\[
+ (\alpha_i(V_{30}))_{i=2}^{10}=(20,14,10,7,6,4,4,3,3),
+ \qquad |I|\ge120-71=49 .
+\]
+十九个饱和轨道中，十八个满足 $|I|=56$，一个满足 $|I|=57$。表~\ref{tab:widths} 的对应首块给出匹配的上界，因而 $f(23)=12,\ f(30)=11$。
+
+三十列的完整棋盘格还可直接排除。设 $I$ 占一侧，颜色 $i\in\{2t,2t+1\}$ 在另一侧出现 $m_i\ge2$ 次。该侧距离为偶数，故相继两次出现的沿圈列距 $g$ 满足 $g\ge (2t+2)-2=2t$。若 $2t\mid30$ 且处处取等，则每次行号增加 $2\bmod4$。闭合要求 $2m_i\equiv0\pmod4$，但 $30/(2t)$ 在 $2t=2,6,10$ 时均为奇数。于是
+\[
+ (m_i)_{i=2}^{10}\le(14,14,7,7,4,4,3,3,2)
+ \quad\Longrightarrow\quad \sum_{i=2}^{10}m_i\le58<60=|V_{30}\setminus I|.
+\]

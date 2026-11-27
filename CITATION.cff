@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using the classification or its computational supplement."
+title: "Packing chromatic numbers of four-row toroidal grids: computational supplement"
+type: software
+authors:
+  - family-names: "Wang"
+    given-names: "Jia Hao"
+version: "1.0.0"
+date-released: "2026-11-27"
+repository-code: "https://github.com/Yanxxzz/four-row-torus-packing"
+url: "https://github.com/Yanxxzz/four-row-torus-packing/releases/tag/v1.0.0"
+preferred-citation:
+  type: unpublished
+  title: "Packing chromatic numbers of four-row toroidal grids"
+  authors:
+    - family-names: "Wang"
+      given-names: "Jia Hao"
+  year: 2026
+  month: 11
+  notes: "Preprint with a computational supplement, release v1.0.0."
+  url: "https://github.com/Yanxxzz/four-row-torus-packing/releases/tag/v1.0.0"

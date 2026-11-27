@@ -1,0 +1,47 @@
+\section{Cyclic blocks and upper bounds}\label{sec:tiles}
+Close the ends of a four-row block $B$ of width $b$. Write $B\models k$ when its entries form a packing $k$-coloring of $G_b$. By \eqref{eq:dist} the test is
+\[
+ B(V_b)\subseteq[k],\qquad
+ \min_{\substack{x\ne y\\B(x)=B(y)}}\bigl(d_b(x,y)-B(x)\bigr)>0
+ \quad(\min\varnothing=+\infty).
+\]
+\begin{lemma}\label{lem:seam}
+If $\min\{|B|,|P|\}\ge k$, then
+\[
+ \bigl(\forall X\in\{B,P,BP,PP\},\ X\models k\bigr)
+ \quad\Longrightarrow\quad
+ BP^t\models k\quad(t\in\mathbb Z_{\ge0}).
+\]
+\end{lemma}
+\begin{proof}
+The case $t=0$ is a hypothesis. For $t\ge1$, suppose two cells of color $i$ are joined by a shortest path of length $\ell\le i$. Choose its horizontal projection to run in one direction and let $h$ be the number of horizontal steps. Crossing two distinct joins would require
+\[
+ k+1\le \min\{|B|,|P|\}+1\le h\le\ell\le i\le k.
+\]
+The path thus lies in one block or crosses one join. It persists with distinct endpoints in the cyclic $B$ or $P$ in the first case, and in the cyclic $BP$ or $PP$ in the second. This gives distance at most $i$ in a tested block, a contradiction.
+\end{proof}
+
+Let $P$ be the width-$16$ nine-color block of~\cite[Theorem 2.1, Case 1]{jjj}, shifted by eight columns. Let $P_b$ be the cyclic shift prescribed for seed $B_b$. At every entry of Table~\ref{tab:widths}, the four tests $B_b,P_b,B_bP_b,P_bP_b\models k$ hold. Lemma~\ref{lem:seam} gives
+\begin{equation}
+ q=b+16t,\quad t\in\mathbb Z_{\ge0}
+ \quad\Longrightarrow\quad B_bP_b^t\in\mathcal A_k(G_q).
+ \label{eq:upper-block}
+\end{equation}
+\begin{table}[htbp]\centering
+\caption{Seed widths $b$ for \eqref{eq:upper-block} by residue class and palette bound.}\label{tab:widths}
+\seedtable{$q\bmod16$}{$k=12$}{$k=11$}{$k=10$}
+\end{table}
+For example, $B_{17}$ starts with the first nine columns of $P$. Its remaining eight columns, in row order, are
+\[
+ \mathtt{131213C1},\quad\mathtt{41A15218},\quad
+ \mathtt{121316B1},\quad\mathtt{51714129}.
+\]
+Here $\mathtt A,\mathtt B,\mathtt C$ denote $10,11,12$. The blocks and shifts are listed in \texttt{strip\_blocks.json}. Taking the union of the progressions and adjoining the eleven-color matrices at $25,27$ and the ten-color matrices at $34,38$ gives
+\begin{equation}
+ \begin{aligned}
+ q\ge20 &\ \Longrightarrow\ f(q)\le12,\\
+ q\ge24 &\ \Longrightarrow\ f(q)\le11,\\
+ q\ge32,\quad 2\mid q &\ \Longrightarrow\ f(q)\le10.
+ \end{aligned}\label{eq:upper}
+\end{equation}
+The table already covers $q=32,36$. Appendix~\ref{sec:template} gives ten-color blocks at $q=20,24$ as well.

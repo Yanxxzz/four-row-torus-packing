@@ -1,0 +1,77 @@
+\section{九色填法的周期与计数}\label{sec:nine}
+\begin{theorem}\label{thm:nine}
+行、列和颜色均带标号。对 $q\ge10$，
+\[
+ |\mathcal A_9(G_q)|=
+ \begin{cases}
+  8(64+16\cdot4^s),&q=16s,\\
+  0,&16\nmid q .
+ \end{cases}
+\]
+当 $q=16s$ 时，每个九色填法的前三色均为附录~\ref{sec:template} 中模板 $F$ 的一个对称像。
+\end{theorem}
+\begin{proof}
+在无限圆柱 $C_4\prodg\mathbb Z$ 上置 $d_\infty((r,j),(s,h))=\delta_4(r,s)+|j-h|$。若 $\pi_q(r,j)=(r,j\bmod q)$，则
+\begin{equation}
+ d_q(\pi_q u,\pi_q v)=\min_{a\in\mathbb Z}d_\infty\bigl(u,v+(0,aq)\bigr).
+ \label{eq:lift}
+\end{equation}
+同一顶点的两个不同提升相距至少 $q$。因此 $q>k$ 时，$\mathcal A_k(G_q)$ 与带起点的 $q$ 周期圆柱填法一一对应。这里“$q$ 周期”允许最小周期整除 $q$。
+
+令 $W_h$ 为 $h$ 个连续列的全部合法九色词。由左向右逐格赋值。若 $D$ 是已赋值的顶点集，则下一顶点 $v$ 的可取值集合为
+\[
+ \{i\in[9]\mid \min_{u\in D,\,c(u)=i}d_\infty(u,v)>i\}.
+\]
+依此递推，得到
+\[
+\begin{aligned}
+ (|W_h|)_{h=1}^{5}&=(3\,136,\ 855\,120,\ 10\,202\,520,\ 16\,799\,040,\ 12\,301\,920),\\
+ (|W_h|)_{h=6}^{9}&=(9\,120\,576,\ 4\,963\,712,\ 2\,103\,568,\ 1\,106\,992).
+\end{aligned}
+\]
+对 $u,v\in W_9$，以下标 $1,\ldots,9$ 标记列。两词重叠八列后，只有首末列中同一行的两个 $9$ 可能构成新的冲突。因此定义转移图
+\[
+ u\to v\quad\Longleftrightarrow\quad
+ (u_2,\ldots,u_9)=(v_1,\ldots,v_8)
+ \ \land\ \nexists r\in\mathbb Z_4:\ u_1(r)=v_9(r)=9.
+\]
+以 $H_0=W_9$ 开始，同时删除没有前驱或后继的状态。若一段词出现在双向无限填法中，则其前后各有一个窗口。对 $j$ 归纳，该词属于每个 $H_j$，其中
+\[
+ H_{j+1}=\{v\in H_j\mid \exists u,w\in H_j,\ u\to v\to w\}.
+\]
+逐轮计数为
+\[
+ (|H_j|)_{j=0}^{11}=
+ \begin{aligned}[t]
+ (&1\,106\,992,\ 93\,216,\ 11\,344,\ 3\,680,\ 2\,144,\ 1\,696,\\
+  &1\,440,\ 1\,248,\ 1\,120,\ 992,\ 800,\ 800).
+ \end{aligned}
+\]
+直接检验得 $\min_{v\in H_5,\,1\le j\le9}|\{r:v_j(r)=1\}|=2$。每列至多有两个 $1$，且相邻列的首色行集不交。故每个双向无限填法的首色类恰是一侧棋盘格。
+
+在稳定图 $H_{10}=H_{11}$ 中，对每个含环强连通分量 $C$ 取其内部邻接矩阵 $M_C$。固定根，令 $h(v)$ 为选定的根到 $v$ 的有向路长，置
+\[
+ g_C=\gcd_{(u,v)\in E(C)}|h(u)+1-h(v)|,\qquad T_C=M_C^{16}.
+\]
+沿长度 $\ell$ 的闭游走求和，差项望远镜相消，故 $g_C\mid\ell$。从 $M_C^0=I$ 开始，以 $(M_C^{a+1})_{uv}=\sum_{z\to v}(M_C^a)_{uz}$ 计算十六步矩阵及其平方，得到
+\[
+\begin{array}{r|rrrrl}
+\#C&|V(C)|&|E(C)|&g_C&\tr T_C&T_C^2\\\hline
+32&16&16&16&16&T_C\\
+8&36&40&16&64&4T_C
+\end{array}
+\]
+每个带标号的周期填法恰对应一条指定起点的 $q$ 步闭游走。表中 $T_C^2=a_CT_C$ 蕴含 $T_C^s=a_C^{s-1}T_C$，其中 $a_C\in\{1,4\}$。故
+\begin{align}
+ |\mathcal A_9(G_q)|&=\sum_C\tr(M_C^q)=0 &&(16\nmid q),\notag\\
+ |\mathcal A_9(G_{16s})|&=32\cdot16+8\cdot64\cdot4^{s-1}
+   =8(64+16\cdot4^s) &&(s\ge1). \label{eq:nine-count}
+\end{align}
+记 $\mathcal O(F)$ 为模板 $F$ 的平移轨道。首色棋盘格、含 $\{2,3\}$ 的列的奇偶性、首个低色列中 $2,3$ 的次序各有两种选择。行列平移实现全部八种布局。由附录式~\eqref{eq:fixed-support}，每个补全在前三色上的限制唯一确定其布局，故不同布局的补全互不相交。式~\eqref{eq:template-count} 独立计算一个布局的补全数，于是
+\[
+ \left|\bigsqcup_{F'\in\mathcal O(F)}
+ \{c\in\mathcal A_9(G_{16s}):F'\subset c\}\right|
+ =8N_F(16s)=|\mathcal A_9(G_{16s})|.
+\]
+故每个九色填法恰好延拓其中一个布局。
+\end{proof}

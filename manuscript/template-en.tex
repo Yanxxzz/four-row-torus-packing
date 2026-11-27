@@ -1,0 +1,114 @@
+\section{Fixed first three classes and the use of label ten}\label{sec:template}
+Let $4\mid q$, $q\ge12$ and $n=q/2$. Using zero-based row and column indices, fix the partial coloring $F$ of~\cite[Figure~2]{jjj}, with vacancy set $H$.
+\[
+ \begin{aligned}
+ F(r,j)&=
+ \begin{cases}
+ 1,&r+j\equiv1\pmod2,\\
+ 2+\big((r/2+j/2)\bmod2\big),&r\equiv j\equiv0\pmod2 ,
+ \end{cases}\\
+ H&=\{1,3\}\times\{2j+1:0\le j<n\}.
+ \end{aligned}
+\]
+Put $L_i=F^{-1}(i)$. By \eqref{eq:dist} the minimum distances within $L_1,L_2,L_3$ are $2,4,4$, respectively. Each vacancy is adjacent to a one. The two and the three in a neighboring even column are each two steps away. Writing $F\subset c$ for extension of $F$ by a packing coloring $c$, we have
+\begin{equation}
+ \begin{gathered}
+ (d_q(v,L_1),d_q(v,L_2),d_q(v,L_3))=(1,2,2)\quad(v\in H),\\
+ F\subset c\quad\Longrightarrow\quad c^{-1}(\{1,2,3\})
+              =V_q\setminus H=\operatorname{dom}F .
+ \end{gathered}\label{eq:fixed-support}
+\end{equation}
+Define the number of nine-color completions and the minimum multiplicity of ten by
+\[
+ \begin{aligned}
+ N_F(q)&=|\{c\in\mathcal A_9(G_q):F\subset c\}|,\\
+ D(q)&=\min_{\substack{c\in\mathcal A_{10}(G_q)\\F\subset c}}|c^{-1}(10)|
+ \qquad(q\ge16).
+ \end{aligned}
+\]
+\begin{samepage}
+\begin{theorem}\label{thm:defect}
+For these circumferences the number of nine-color completions is
+\begin{equation}
+ N_F(q)=\begin{cases}64+16\cdot4^s,&q=16s,\\0,&16\nmid q.\end{cases}
+ \label{eq:template-count}
+\end{equation}
+If also $q\ge16$, then $D(q)=0$ when $16\mid q$ and $D(q)=2$ otherwise.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+\textbf{Counting nine-color completions.}\enspace
+Record the two vacancies in column $2j+1$ as a pair, in row order $1,3$. Ordinary pairs form the alphabet $\Sigma=\{(a,b)\in\{4,\ldots,9\}^2:a\ne b\}$. For slots $e,e'\in\{0,1\}$ in pairs $h\ge1$ positions apart, distance on the lifted cylinder and compatibility are given by 
+\[
+ d_h(e,e')=2h+2\mathbf1_{\{e\ne e'\}},\qquad
+ a\sim_h b\iff
+ \bigl(\forall e,e'\quad a_e=b_{e'}\ \Longrightarrow\ d_h(e,e')>a_e\bigr).
+\]
+For $h\ge5$ we have $d_h\ge10>9$. Let $\Omega_\ell$ be the ordinary words of length $\ell$ satisfying $a_i\sim_{j-i}a_j$ for every $i<j$. Enumeration over $\Sigma$ gives
+\[
+ (|\Omega_1|,|\Omega_2|,|\Omega_3|,|\Omega_4|)=(30,360,1224,1440).
+\]
+For $u,v\in\Omega=\Omega_4$ the three overlapping pairs have already been checked within each word. The only new compatibility test is at gap four. Thus the ordinary adjacency matrix is 
+\begin{equation}
+ A_{uv}=1\iff
+ \bigl((u_2,u_3,u_4)=(v_1,v_2,v_3)\bigr)\ \land\ (u_1\sim_4 v_4).
+ \label{eq:pair-matrix}
+\end{equation}
+All other entries are zero, and $\sum_{u,v}A_{uv}=1192$. With row labels and column origin fixed, $N_F(q)=\sum_C\tr(M_C^n)$ over the cyclic strongly connected components and their internal matrices $M_C$. Computing $g_C$ and $T_C=M_C^8$ as in Section~\ref{sec:nine} gives
+\[
+\begin{array}{r|rrrrl}
+ \#C&|V(C)|&|E(C)|&g_C&\tr T_C&T_C^2\\\hline
+ 8&8&8&8&8&T_C\\
+ 2&16&20&8&32&4T_C
+\end{array}
+\]
+Hence the trace vanishes for $8\nmid n$. At $n=8s$ it is $8\cdot8+2\cdot32\cdot4^{s-1}$, proving \eqref{eq:template-count}.
+
+\smallskip\noindent\textbf{An upper bound of two tens.}\enspace
+Take $q\ge16$. Table~\ref{tab:pairs} gives four seeds and two length-sixteen extension blocks, with $\nu(B)$ occurrences of ten. Test the blocks and the joins $PP,P'P',B_{24}P',B_{28}P,B_{36}P$ by \eqref{eq:dist}.
+\begin{table}[htbp]\centering\small
+\caption{Pair blocks and their multiplicities of label ten. Here $\mathtt A=10$.}\label{tab:pairs}
+\begin{tabular}{@{}clc@{}}\toprule
+Block&Pairs in odd columns&$\nu$\\\midrule
+$P$&\texttt{45 67 54 98 45 67 54 89}&0\\
+$P'$&\texttt{45 97 54 86 45 79 54 68}&0\\
+$B_{20}$&\texttt{45 68 57 A4 96 45 87 64 5A 79}&2\\
+$B_{24}$&\texttt{45 97 56 84 75 69 A4 57 46 85 74 6A}&2\\
+$B_{28}$&\texttt{45 67 54 98 46 5A 74 65 98 57 46 A5 74 89}&2\\
+$B_{36}$&\texttt{45 67 54 98 45 67 54 89 46 5A 74 65 98 57 46 A5 74 89}&2\\\bottomrule
+\end{tabular}
+\end{table}
+Use $B_{20}$ at $q=20$. For the remaining circumferences Lemma~\ref{lem:seam} applies to the following constructions, giving $D(q)\le2$.
+\[
+ \begin{array}{c|cccc}
+ q&16+16t&24+16t&28+16t&36+16t\\\hline
+ \text{Block}&P^{t+1}&B_{24}(P')^t&B_{28}P^t&B_{36}P^t
+ \end{array}\qquad (t\ge0).
+\]
+
+\smallskip\noindent\textbf{Closure with exactly one ten.}\enspace
+A cyclic shift of the vacancy sequence and an interchange of the two slots preserve $d_h$, so the marked pair may be written $(10,c)$. Write $\operatorname{ok}(a_1\cdots a_\ell)$ when the entries of each pair are distinct and $a_i\sim_{j-i}a_j$ for all $i<j$. Define the Boolean five-step relation $E$ by
+\begin{equation}
+ E_{uv}=1\iff\exists c\in\{4,\ldots,9\}:
+       \operatorname{ok}\big(u_1u_2u_3u_4\,(10,c)\,v_1v_2v_3v_4\big).
+ \label{eq:bridge}
+\end{equation}
+Enumeration gives $\sum_{u,v}E_{uv}=52\,720$. The bridge appends a marked pair and four ordinary pairs to reach $v$ from $u$. The remaining $n-5$ steps must return from $v$ to $u$. Ordinary-label conflicts span at most four pair positions, and the next periodic copy of the unique ten is at distance $q>10$. Thus in Boolean arithmetic, 
+\begin{align}
+ R_{t+1}(u,v)&=\bigvee_{z\in\Omega}\big(R_t(u,z)\land A_{zv}\big),
+                 \qquad R_0=I,\notag\\
+ b_t&=\bigvee_{u,v\in\Omega}\big(E_{uv}\land R_t(v,u)\big),\notag\\
+ b_{n-5}=1&\iff\exists c\in\mathcal A_{10}(G_q):\
+                         F\subset c,\ |c^{-1}(10)|=1 .
+ \label{eq:one-ten}
+\end{align}
+Entrywise evaluation of the Boolean powers and \eqref{eq:one-ten} gives
+\[
+ \{0\le t\le14:b_t=1\}=\{3,8,11,12\},\qquad R_7=R_{15}.
+\]
+The recurrence gives $R_{t+8}=R_t$ for $t\ge7$. Since $4\mid q$ and $q\ge16$, the index $t=n-5$ is odd and at least three. Hence
+\[
+ b_{q/2-5}=1\iff q/2-5\equiv3\pmod8\iff 16\mid q .
+\]
+When $16\mid q$, \eqref{eq:template-count} gives $D(q)=0$. Otherwise \eqref{eq:template-count} excludes zero tens, \eqref{eq:one-ten} excludes one, and Table~\ref{tab:pairs} attains two. Thus $D(q)=2$.
+\end{proof}

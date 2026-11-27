@@ -1,0 +1,27 @@
+\section{Classification and least eventual period}
+\begin{proof}[Proof of Theorem~\ref{thm:classification}]
+For $3\le q\le19$, \eqref{eq:finite-decision} and the corresponding witnesses give Table~\ref{tab:small}. The bounds at $20\le q\le30$ pair as follows. Each upper bound has a four-row witness. The excluded palette $k$ means that $\mathcal A_k(G_q)$ is empty.
+\begin{center}\small
+\begin{tabular}{@{}lclc@{}}\toprule
+$q$&Excluded $k$&Lower-bound test&$f(q)$\\\midrule
+$20,24,26,28$&9&Theorem~\ref{thm:nine}&10\\
+$21,22,25,27$&10&\eqref{eq:finite-decision}&11\\
+$23$&11&\eqref{eq:exact-cover}&12\\
+$29$&10&Theorem~\ref{thm:odd}&11\\
+$30$&10&\eqref{eq:exact-cover}&11\\\bottomrule
+\end{tabular}
+\end{center}
+For $q\ge31$, \eqref{eq:old-lower}, \eqref{eq:upper} and Theorems~\ref{thm:nine} and~\ref{thm:odd} give
+\[
+ \begin{array}{rcl}
+  2\nmid q &\Longrightarrow& 11\le f(q)\le11,\\
+  16\mid q &\Longrightarrow& 9\le f(q)\le9,\\
+  2\mid q,\ 16\nmid q &\Longrightarrow& 10\le f(q)\le10 .
+ \end{array}
+\]
+These cases give $f(q+16)=f(q)$. For any eventual period $p>0$ choose $s$ large enough that $f(16s+p)=f(16s)$. Then
+\[
+ f(16s+p)=9\ \Longrightarrow\ 16\mid(16s+p)\ \Longrightarrow\ 16\mid p .
+\]
+Thus the least eventual period is $16$. If periodicity began at or before $30$, it would give $f(30)=f(30+p)$. But $16\mid p$ implies $30+p\ge46$ and $30+p\equiv14\pmod{16}$, so $11=f(30)\ne f(30+p)=10$. The earliest onset is $31$.
+\end{proof}

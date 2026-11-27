@@ -1,0 +1,77 @@
+\section{Periods and counts of nine-colorings}\label{sec:nine}
+\begin{theorem}\label{thm:nine}
+With rows, columns and colors labeled, for $q\ge10$ we have
+\[
+ |\mathcal A_9(G_q)|=
+ \begin{cases}
+  8(64+16\cdot4^s),&q=16s,\\
+  0,&16\nmid q .
+ \end{cases}
+\]
+At $q=16s$ the first three classes of every nine-coloring are a symmetry image of the pattern $F$ in Appendix~\ref{sec:template}.
+\end{theorem}
+\begin{proof}
+On the infinite cylinder $C_4\prodg\mathbb Z$ put $d_\infty((r,j),(s,h))=\delta_4(r,s)+|j-h|$. For the projection $\pi_q(r,j)=(r,j\bmod q)$,
+\begin{equation}
+ d_q(\pi_q u,\pi_q v)=\min_{a\in\mathbb Z}d_\infty\bigl(u,v+(0,aq)\bigr).
+ \label{eq:lift}
+\end{equation}
+Distinct lifts of one vertex have distance at least $q$. Thus, for $q>k$, $\mathcal A_k(G_q)$ is in bijection with $q$-periodic cylinder colorings with a fixed column origin. The least period may divide $q$ properly.
+
+Let $W_h$ be the legal nine-color words on $h$ consecutive columns. Assign the vertices one at a time in column order. For an assigned set $D$, the admissible labels at the next vertex $v$ are
+\[
+ \{i\in[9]\mid \min_{u\in D,\,c(u)=i}d_\infty(u,v)>i\}.
+\]
+This recursion gives
+\[
+\begin{aligned}
+ (|W_h|)_{h=1}^{5}&=(3\,136,\ 855\,120,\ 10\,202\,520,\ 16\,799\,040,\ 12\,301\,920),\\
+ (|W_h|)_{h=6}^{9}&=(9\,120\,576,\ 4\,963\,712,\ 2\,103\,568,\ 1\,106\,992).
+\end{aligned}
+\]
+For $u,v\in W_9$ index columns from $1$ through $9$. In an eight-column overlap, the only new possible conflict is a pair of nines in the same row of the extreme columns. Hence the transition graph has arcs
+\[
+ u\to v\quad\Longleftrightarrow\quad
+ (u_2,\ldots,u_9)=(v_1,\ldots,v_8)
+ \ \land\ \nexists r\in\mathbb Z_4:\ u_1(r)=v_9(r)=9.
+\]
+Begin with $H_0=W_9$ and simultaneously discard states lacking a predecessor or successor. A window in a bi-infinite coloring has a window on either side, and hence belongs, by induction, to every $H_j$, where
+\[
+ H_{j+1}=\{v\in H_j\mid \exists u,w\in H_j,\ u\to v\to w\}.
+\]
+The successive counts are
+\[
+ (|H_j|)_{j=0}^{11}=
+ \begin{aligned}[t]
+ (&1\,106\,992,\ 93\,216,\ 11\,344,\ 3\,680,\ 2\,144,\ 1\,696,\\
+  &1\,440,\ 1\,248,\ 1\,120,\ 992,\ 800,\ 800).
+ \end{aligned}
+\]
+Enumeration gives $\min_{v\in H_5,\,1\le j\le9}|\{r:v_j(r)=1\}|=2$. Each column has at most two ones and adjacent columns have disjoint first-color masks. Thus color one occupies one full checkerboard in every bi-infinite coloring.
+
+For each cyclic strongly connected component $C$ of the stabilized graph $H_{10}=H_{11}$, let $M_C$ be its internal adjacency matrix. Fix a root and a directed path of length $h(v)$ from it to each $v$. Put
+\[
+ g_C=\gcd_{(u,v)\in E(C)}|h(u)+1-h(v)|,\qquad T_C=M_C^{16}.
+\]
+Summing the differences on a closed walk of length $\ell$ gives $\ell$, so $g_C\mid\ell$. Starting with $M_C^0=I$, the recurrence $(M_C^{a+1})_{uv}=\sum_{z\to v}(M_C^a)_{uz}$ gives the following sixteen-step matrices and their squares.
+\[
+\begin{array}{r|rrrrl}
+\#C&|V(C)|&|E(C)|&g_C&\tr T_C&T_C^2\\\hline
+32&16&16&16&16&T_C\\
+8&36&40&16&64&4T_C
+\end{array}
+\]
+Each labeled periodic coloring is a closed $q$-step walk with a distinguished starting window. In the table $T_C^2=a_CT_C$ implies $T_C^s=a_C^{s-1}T_C$, with $a_C\in\{1,4\}$. Therefore
+\begin{align}
+ |\mathcal A_9(G_q)|&=\sum_C\tr(M_C^q)=0 &&(16\nmid q),\notag\\
+ |\mathcal A_9(G_{16s})|&=32\cdot16+8\cdot64\cdot4^{s-1}
+   =8(64+16\cdot4^s) &&(s\ge1). \label{eq:nine-count}
+\end{align}
+Let $\mathcal O(F)$ be the translation orbit of $F$. There are two choices each for the first-color checkerboard, the parity of the columns carrying $\{2,3\}$, and the order of the first such pair. Translations realize all eight layouts. By \eqref{eq:fixed-support}, restriction to the first three colors recovers the layout from any completion, so distinct layouts have disjoint completions. Equation~\eqref{eq:template-count} independently counts the completions of one layout. Thus
+\[
+ \left|\bigsqcup_{F'\in\mathcal O(F)}
+ \{c\in\mathcal A_9(G_{16s}):F'\subset c\}\right|
+ =8N_F(16s)=|\mathcal A_9(G_{16s})|.
+\]
+Thus each nine-coloring extends exactly one of these layouts.
+\end{proof}

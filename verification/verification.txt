@@ -1,0 +1,64 @@
+3 8 0
+4 7 0
+5 10 0
+6 11 1
+7 12 0
+8 9 1
+9 12 2
+10 13 1
+11 14 2
+12 11 2
+13 13 2
+14 13 22
+15 13 2
+16 9 1
+17 12 19
+18 13 288
+19 13 21
+All 17 exact finite values verified.
+Global capacities at colors 2..6: (7, 4, 3, 2, 2)
+Threshold for a maximal first class: 19
+Anchored maximal candidates by size and complementary capacities: {(20, (6, 4, 2, 2, 2)): 28}
+Maximum total capacity with 13 colors: 43 < 44
+Width 23: 370 first-class orbits, 2 survivors, 0 skipped.
+Exact cover fails for both survivors. Eleven colors are impossible.
+Width 25: eleven-color grid confirmed by vertex BFS.
+All 447 candidate first-class orbits fail with ten colors.
+Width 27: verified eleven-color grid and 533 candidate first classes.
+No candidate has enough total capacity for ten colors.
+Checked 21 columns with 11 colors.
+Checked 22 columns with 11 colors.
+Checked 26 columns with 10 colors.
+Checked 27 columns with 11 colors.
+PASS  q >= 3, step 1, at most 14 colors
+PASS  q >= 20, step 1, at most 12 colors
+PASS  q >= 24, step 2, at most 11 colors
+PASS  q >= 28, step 1, at most 11 colors
+PASS  q >= 40, step 2, at most 10 colors
+PASS  28 cyclic seed families, both seams and all small exceptions
+Width-12 witness, six cyclic blocks, five cyclic joins and counts of color 10 passed.
+Linear word counts (lengths 1..4): [30, 360, 1224, 1440]
+Transfer graph: 1440 states, 1192 arcs.
+Cyclic components (vertices, arcs, period): {(8, 8, 8): 8, (16, 20, 8): 2}
+Walk checks passed: M^8=I on small components; trace(M^8)=32 and M^16=4*M^8 on large components.
+Ordinary Boolean path relation: preperiod 7 period 8
+Bridge closure (t=0 onwards, n=q/2=t+5): [0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0]
+Linear word counts, lengths 1..8: [56, 1680, 23580, 132480, 262848, 285984, 212992, 110400]
+Transfer states, arcs: 110400 52944
+All components: 110036
+Cyclic components (size, arcs, period): {(16, 16, 16): 16, (32, 36, 16): 4}
+Cyclic states satisfying alternating low-color template: 384
+16-step matrices: identity on small components; trace 64 and T*T=4*T on large ones.
+CHECKERBOARD RIGIDITY VERIFIED
+Ordinary four-pair states, edges: 1440 1192
+Compatible ordered endpoint pairs around one deleted 10-column: 52720
+Boolean ordinary path powers: preperiod 7 period 8
+k with a closed ordinary path in 0..14: [0, 8]
+k with closure across the deleted column in 0..14: [3, 8, 11, 12]
+BFS passed on 6 single blocks and 5 ordered cyclic joins.
+Every block is at least 16 physical columns wide. A forbidden path of at most 10
+edges meets at most one distinct seam, so these joins cover arbitrary repetitions.
+All twelve labeled size totals agree with an independent cyclic transfer.
+212414 orbits, 19 survivors; all are saturated and all 19 exact covers fail.
+Eleven colors are necessary at width 30.
+PASS

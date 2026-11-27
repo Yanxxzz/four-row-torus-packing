@@ -1,0 +1,29 @@
+% Vertices of color one appear as disks in a four-row grid.
+% The alternating pale cells mark the even class of r+j.
+\begingroup
+\setlength{\unitlength}{1pt}%
+\newcommand{\tile}[2]{\put(#1,#2){\color[gray]{.89}\rule{14pt}{14pt}}}%
+\newcommand{\dotat}[2]{\put(#1,#2){\circle*{5}}}%
+\newcommand{\colmask}[2]{\put(#1,-9){\makebox(0,0){\small\ttfamily #2}}}%
+\newcommand{\rowindex}{\put(-8,7){\makebox(0,0){\scriptsize 3}}%
+  \put(-8,21){\makebox(0,0){\scriptsize 2}}\put(-8,35){\makebox(0,0){\scriptsize 1}}%
+  \put(-8,49){\makebox(0,0){\scriptsize 0}}}%
+\newcommand{\startgrid}{\tile{0}{42}\tile{0}{14}\tile{14}{28}\tile{14}{0}%
+  \tile{28}{42}\tile{28}{14}\rowindex}%
+\hfil\begin{picture}(62,86)(-12,-23)
+  \startgrid
+  {\color[gray]{.55}\linethickness{.35pt}
+   \multiput(0,0)(14,0){4}{\line(0,1){56}}\multiput(0,0)(0,14){5}{\line(1,0){42}}}
+  \dotat{7}{49}\dotat{7}{21}\dotat{35}{35}\dotat{35}{7}
+  \colmask{7}{5}\colmask{21}{0}\colmask{35}{a}
+  \put(21,-22){\makebox(0,0){\small $d=2$}}
+\end{picture}\hspace{36pt}%
+\begin{picture}(76,86)(-12,-23)
+  \startgrid\tile{42}{28}\tile{42}{0}
+  {\color[gray]{.55}\linethickness{.35pt}
+   \multiput(0,0)(14,0){5}{\line(0,1){56}}\multiput(0,0)(0,14){5}{\line(1,0){56}}}
+  \dotat{7}{49}\dotat{7}{21}\dotat{21}{35}\dotat{35}{7}\dotat{49}{49}\dotat{49}{21}
+  \colmask{7}{5}\colmask{21}{2}\colmask{35}{8}\colmask{49}{5}
+  \put(28,-22){\makebox(0,0){\small $d=3$}}
+\end{picture}\hfil\null\par
+\endgroup

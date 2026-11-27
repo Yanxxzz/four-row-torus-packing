@@ -1,0 +1,47 @@
+\section{周期块与构造上界}\label{sec:tiles}
+将四行 $b$ 列的块 $B$ 首尾相接。记 $B\models k$ 表示该矩阵给出 $G_b$ 的填充 $k$ 染色。按式~\eqref{eq:dist}，检验条件为
+\[
+ B(V_b)\subseteq[k],\qquad
+ \min_{\substack{x\ne y\\B(x)=B(y)}}\bigl(d_b(x,y)-B(x)\bigr)>0
+ \quad(\min\varnothing=+\infty).
+\]
+\begin{lemma}\label{lem:seam}
+若 $\min\{|B|,|P|\}\ge k$，则
+\[
+ \bigl(\forall X\in\{B,P,BP,PP\},\ X\models k\bigr)
+ \quad\Longrightarrow\quad
+ BP^t\models k\quad(t\in\mathbb Z_{\ge0}).
+\]
+\end{lemma}
+\begin{proof}
+$t=0$ 已在假设中。设 $t\ge1$，有两格同取 $i$ 并由长度 $\ell\le i$ 的最短路相连。取水平投影沿同一方向的最短路，记 $h$ 为水平步数。若经过两处不同接缝，须横穿中间块，故
+\[
+ k+1\le \min\{|B|,|P|\}+1\le h\le\ell\le i\le k.
+\]
+因此该路径位于一个块内或跨过一处接缝。前者可在闭合的 $B$ 或 $P$ 中重现，后者可在闭合的 $BP$ 或 $PP$ 中重现。两端仍是不同顶点，于是某个已检验的块上出现 $d\le i$，矛盾。
+\end{proof}
+
+把文献~\cite[定理 2.1，情形 1]{jjj} 的十六列九色块循环平移八列，记为 $P$。对首块 $B_b$，以 $P_b$ 表示与它相配的 $P$ 的循环平移。表~\ref{tab:widths} 各项均检验了 $B_b,P_b,B_bP_b,P_bP_b\models k$。由引理~\ref{lem:seam}，
+\begin{equation}
+ q=b+16t,\quad t\in\mathbb Z_{\ge0}
+ \quad\Longrightarrow\quad B_bP_b^t\in\mathcal A_k(G_q).
+ \label{eq:upper-block}
+\end{equation}
+\begin{table}[htbp]\centering
+\caption{各剩余类中用于式~\eqref{eq:upper-block} 的首块宽度 $b$。}\label{tab:widths}
+\seedtable{$q\bmod16$}{$k=12$}{$k=11$}{$k=10$}
+\end{table}
+例如 $B_{17}$ 的前九列取自 $P$，余下八列从上至下为
+\[
+ \mathtt{131213C1},\quad\mathtt{41A15218},\quad
+ \mathtt{121316B1},\quad\mathtt{51714129}.
+\]
+$\mathtt A,\mathtt B,\mathtt C$ 表示 $10,11,12$。各块及平移量见 \texttt{strip\_blocks.json}。将各剩余类的等差数列取并，再补入 $25,27$ 列的十一色矩阵及 $34,38$ 列的十色矩阵，得到
+\begin{equation}
+ \begin{aligned}
+ q\ge20 &\ \Longrightarrow\ f(q)\le12,\\
+ q\ge24 &\ \Longrightarrow\ f(q)\le11,\\
+ q\ge32,\quad 2\mid q &\ \Longrightarrow\ f(q)\le10.
+ \end{aligned}\label{eq:upper}
+\end{equation}
+其中 $q=32,36$ 已由表给出。附录~\ref{sec:template} 还给出 $q=20,24$ 的十色块。

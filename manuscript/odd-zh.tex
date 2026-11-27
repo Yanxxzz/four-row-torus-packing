@@ -1,0 +1,114 @@
+\section{奇数周长的十色障碍}\label{sec:odd}
+\begin{theorem}\label{thm:odd}
+若 $q\ge11$ 为奇数，则 $\mathcal A_{10}(G_q)=\varnothing$。特别地，每个奇数 $q\ge25$ 都满足 $f(q)=11$。
+\end{theorem}
+\begin{proof}
+设 $c\in\mathcal A_{10}(G_q)$。按第~\ref{sec:finite} 节将首色类补成极大独立集，再按式~\eqref{eq:lift} 周期展开。记 $S_j$ 为第 $j$ 列的首色行集。称 $|S_j|=2$ 的列为双点列，其掩码只能为 $5$ 或 $\mathtt a=10$。
+
+任取连续六列，记 $n_i$ 为其中颜色 $i$ 的出现次数。若无双点列，则 $n_1\le6$。每列至多有一个 $2$。若连续三列都有 $2$，其行号必依次为 $r,r+2,r$，首末两点距离为 $2$，矛盾。故每三列至多有两个 $2$。对 $i\ge3$，同色两点的行距至多为 $2$，列距至少为 $i-1$。因此
+\[
+ \begin{gathered}
+ n_2\le4,\qquad n_i\le1+\Big\lfloor\frac{5}{i-1}\Big\rfloor\quad(3\le i\le10),\\
+ 24=\sum_{i=1}^{10}n_i\le 6+4+(3+2+2+2+1+1+1+1)=23 .
+ \end{gathered}
+\]
+故每六列至少含一双点列，相继两双点列之距 $d\le6$。令 $\epsilon(5)=0,\epsilon(\mathtt a)=1$，双点列的相位为 $\phi(j)=j+\epsilon(m_j)\pmod2$，其中 $m_j$ 为列掩码。由 $m_{j+q}=m_j$ 及 $2\nmid q$ 可得 
+\[
+ \phi(j+q)=\phi(j)+1\pmod2 .
+\]
+故存在一对相继双点列，其相位不同。旋转行号，令左端掩码为 $5$。右端在 $d$ 为奇数时为 $5$，在 $d$ 为偶数时为 $\mathtt a$。在中间的 $d-1$ 列代入 $\{0,1,2,4,8\}$，要求相邻掩码不交、各内列满足式~\eqref{eq:mask} 的支配等式。以 $\operatorname{can}$ 取行旋转、行反射与词反序下的字典序最小代表，得到 
+\[
+\begin{array}{c|cccccc}
+ d&1&2&3&4&5&6\\ \hline
+ w_d&\text{--}&\mathtt{50a}&\mathtt{5285}&\text{--}&\mathtt{528285}&\mathtt{528141a}
+\end{array}
+\]
+\begin{figure}[htbp]\centering
+\phasefigure
+\caption{词 $w_2,w_3$ 的首色顶点（黑点）。浅灰格满足 $r+j\equiv0\pmod2$。}\label{fig:phase}
+\end{figure}
+
+图~\ref{fig:phase} 标出 $w_2,w_3$ 的首色顶点。对任一词 $w$，记 $U=U(w)$ 为空位集，$K=\{2,\ldots,10\}$。在开口窗口中按 $d_\infty$ 取极大容许集族
+\[
+ \mathcal K_i(w)=\max_{\subseteq}\{S\subseteq U\mid
+ d_\infty(u,v)>i\ \text{对所有 }u\ne v\in S\}.
+\]
+任一容许集都包含于某一极大容许集。反之，若所选各集覆盖 $U$，将每个空位分给覆盖它的一种颜色即可。故可补全性 $\operatorname{cov}(w)$ 由下列递推决定，其中每步任选 $i\in J\ne\varnothing$。
+\begin{align}
+ F_w(V,\varnothing)&=\mathbf1_{\{V=\varnothing\}},\notag\\
+ F_w(V,J)&=\bigvee_{S\in\mathcal K_i(w)} F_w(V\setminus S,J\setminus\{i\}),\notag\\
+ \operatorname{cov}(w)&=F_w(U,K),\notag\\
+ \operatorname{cov}(w)=1&\iff \exists(S_i)_{i\in K}\in\prod_{i\in K}\mathcal K_i(w):
+                      \ \bigcup_{i\in K}S_i=U .
+ \label{eq:local-cover}
+\end{align}
+写 $a_i(w)=\max_{S\in\mathcal K_i(w)}|S|$。枚举各容许集，得如下两个严格容量缺口（第二行的极大值对各 $S_i\in\mathcal K_i(w_5)$ 取）。 
+\[
+\begin{aligned}
+ \sum_{i=2}^{10}a_i(w_6)&=5+3+2+2+2+1+1+1+1=18<19=|U(w_6)|,\\
+ \max\Big|\bigcup_{i=2}^6 S_i\Big|+\sum_{i=7}^{10}a_i(w_5)&=11+4=15<16=|U(w_5)|.
+\end{aligned}
+\]
+余下 $d=2,3$。令 $\mathcal C=\{0,1,2,4,5,8,\mathtt a\}$，以 $P(w)$ 表示相邻掩码不交且每个内列满足支配等式。每轮在两端各添一列，定义 
+\begin{align}
+ \mathcal S_{d,0}&=\{w_d\},\notag\\
+ \mathcal B_{d,t+1}&=\{\operatorname{can}(awb)\mid w\in\mathcal S_{d,t},\
+                    a,b\in\mathcal C,\ P(awb)\},\notag\\
+ \mathcal S_{d,t+1}&=\{z\in\mathcal B_{d,t+1}\mid\operatorname{cov}(z)=1\}.
+ \label{eq:odd-extend}
+\end{align}
+\begin{table}[htbp]\centering
+\caption{按式~\eqref{eq:local-cover}、\eqref{eq:odd-extend} 得到的候选数与可补全数。}\label{tab:odd-window}
+\begin{tabular}{lrrrr}\toprule
+$t$&1&2&3&4\\\midrule
+$\bigl(|\mathcal B_{2,t}|,|\mathcal S_{2,t}|\bigr)$&$(6,6)$&$(16,9)$&$(46,3)$&$(11,0)$\\
+$\bigl(|\mathcal B_{3,t}|,|\mathcal S_{3,t}|\bigr)$&$(10,9)$&$(21,12)$&$(79,5)$&$(15,0)$\\\bottomrule
+\end{tabular}
+\end{table}
+若 $w$ 的首色集包含于 $z$ 的某个对称像的首色集，记 $w\preceq z$。在 $w$ 的补全中，把新增顶点改填 $1$，即得 $z$ 的补全。表~\ref{tab:sat} 按 $d$ 列出的代表集记作 $T_d$。最后一轮的包含检验和覆盖递推分别给出 
+\[
+ \begin{aligned}
+ &\forall w\in\mathcal B_{d,4}\quad\exists z\in T_d:\ w\preceq z,\qquad
+ \max_{z\in T_d}\operatorname{cov}(z)=0,\\
+ &\max_{w\in\mathcal B_{d,4}}\operatorname{cov}(w)
+ \ \le\ \max_{z\in T_d}\operatorname{cov}(z)=0
+ \quad\Longrightarrow\quad \mathcal S_{d,4}=\varnothing \quad(d=2,3).
+ \end{aligned}
+\]
+无限圆柱上的填法在这 $d+1+2\cdot4\le12$ 列上的限制本应是一个补全，矛盾。因此奇数 $q\ge11$ 满足 $f(q)\ge11$。当 $q\ge25$ 时，式~\eqref{eq:upper} 同时给出 $f(q)\le11$。
+\end{proof}
+
+\subsection{独立的 SAT 交叉检验}\label{sec:sat}
+对 $u\in U(w)$ 和 $i\in K$，令 $x_{u,i}=1$ 表示 $u$ 取颜色 $i$。以每格至少一色、每格至多一色及同色距离三组子句定义
+\begin{equation}
+\begin{aligned}
+ \Phi_1&=\bigwedge_{u\in U}\bigvee_{i\in K}x_{u,i},&
+ \Phi_2&=\bigwedge_{\substack{u\in U\\i,j\in K,\,i<j}}
+                   (\neg x_{u,i}\vee\neg x_{u,j}),\\
+ \Phi_3&=\bigwedge_{\substack{\{u,v\}\in\binom U2,\ i\in K\\ d_\infty(u,v)\le i}}
+                   (\neg x_{u,i}\vee\neg x_{v,i}),&
+ \Phi_w&=\Phi_1\land\Phi_2\land\Phi_3 .
+\end{aligned}\label{eq:local-sat}
+\end{equation}
+\[
+ \begin{gathered}
+ \operatorname{cov}(w)=1\iff\Phi_w\ \text{可满足},\\
+ N_{\mathrm{var}}=9|U|,\qquad
+ N_{\mathrm{cl}}=37|U|+\sum_{\{u,v\}\in\binom U2}
+                  \big|\{i\in K:d_\infty(u,v)\le i\}\big|.
+ \end{gathered}
+\]
+\begin{table}[htbp]\centering\small
+\caption{对式~\eqref{eq:local-sat} 直接调用 CaDiCaL 的结果。UNSAT 表示不可满足。}\label{tab:sat}
+\begin{tabular}{clrrrl}\toprule
+$d$&$w\in T_d$&$|U|$&$N_{\mathrm{var}}$&$N_{\mathrm{cl}}$&判定\\\midrule
+2&\texttt{5a5a50a5a5a}&24&216&2628&UNSAT\\
+ &\texttt{14a5a05a5a5}&26&234&2965&UNSAT\\
+ &\texttt{14a5a05a528}&28&252&3304&UNSAT\\\addlinespace
+3&\texttt{5a5a5285a5a5}&26&234&2906&UNSAT\\
+ &\texttt{14a5a14a5a5a}&28&252&3242&UNSAT\\
+ &\texttt{14a5a41a5a5a}&28&252&3242&UNSAT\\
+ &\texttt{14a5a14a5a14}&30&270&3578&UNSAT\\
+ &\texttt{14a5a41a5a14}&30&270&3578&UNSAT\\\bottomrule
+\end{tabular}
+\end{table}

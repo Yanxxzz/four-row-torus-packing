@@ -1,0 +1,50 @@
+\section{The problem and the classification}
+Write $[k]=\{1,\ldots,k\}$. The packing $k$-colorings and the packing chromatic number of $G$~\cite{goddard} are given by
+\begin{align*}
+ \mathcal A_k(G)
+ &=\{c:V(G)\to[k]\mid
+   c(u)=c(v)=i,\ u\ne v\ \Longrightarrow\ d_G(u,v)>i\},\\
+ \pc(G)&=\min\{k\ge1\mid\mathcal A_k(G)\ne\varnothing\}.
+\end{align*}
+Fix the number of rows at four. Let $C_n$ be the simple cycle on $n$ vertices, let $\square$ denote the Cartesian product of graphs, and write $\mathbb Z_n=\mathbb Z/n\mathbb Z$. Set
+\[
+ G_q=C_4\prodg C_q,\qquad V_q=\mathbb Z_4\times\mathbb Z_q,\qquad
+ f(q)=\pc(G_q)\quad(q\ge3).
+\]
+Two vertices are adjacent if they agree in one coordinate and differ by $\pm1$ in the other, modulo its cycle length. With $\delta_n(a,b)=\min\{|a-b|,n-|a-b|\}$ for $a,b\in\{0,\ldots,n-1\}$,
+\begin{equation}
+ d_q\big((r,j),(s,h)\big)=\delta_4(r,s)+\delta_q(j,h). \label{eq:dist}
+\end{equation}
+\begin{theorem}[Classification]\label{thm:classification}
+Table~\ref{tab:small} gives the exact values for $3\le q\le30$. For $q\ge31$,
+\[
+ f(q)=\begin{cases}
+  11,&q\equiv1\pmod 2,\\
+   9,&q\equiv0\pmod{16},\\
+  10,&q\equiv0\pmod 2,\quad q\not\equiv0\pmod{16}.
+ \end{cases}
+\]
+The least eventual period is $16$, with earliest onset $q=31$. The maximum required label is $14$, attained only at $q=11$, so $\max_{q\ge3}f(q)=f(11)=14$.
+\end{theorem}
+\begin{table}[htbp]\centering
+\caption{Exact values at small circumferences. Row $q_0$ and column $j$ give $f(q_0+j)$.}\label{tab:small}
+\classificationtable
+\end{table}
+Restricting the range of circumferences gives two further sharp bounds, 
+\[
+ \max_{q\ge20} f(q)=f(23)=12,\qquad
+ \max_{q\ge24} f(q)=f(25)=11 .
+\]
+
+Jacobs, Jonck and Joubert~\cite[Theorems 2.1 and 3.4, Corollary 3.5]{jjj} proved
+\[
+ 4\mid q,\ q\ge12\ \Longrightarrow\ 9\le f(q)\le11,
+ \qquad f(16s)=9\quad(s\ge1).
+\]
+Kor\v ze and Vesel~\cite[Proposition 4.1 and Table 2]{kv} obtained $\pc(C_4\prodg\mathbb Z)=9$ and excluded eight colors on $C_4\prodg P_{10}$. Restriction to a subgraph preserves a packing coloring, so
+\begin{equation}
+ q\ge10\quad\Longrightarrow\quad
+ C_4\prodg P_{10}\subseteq G_q\quad\Longrightarrow\quad f(q)\ge9 .
+ \label{eq:old-lower}
+\end{equation}
+The two-cycle table of Shao and Vesel~\cite[Table 3, p.~3593]{sv} covers $5\le m\le13$, $m\le n\le18$, so neither factor is $C_4$. Their Table~4 and Proposition~1 concern $P_m\prodg C_n$. The corrigendum~\cite{corr} corrects seven inequalities for integer distance graphs and the authors of their reference~[10]. We construct upper bounds and then establish the finite exceptions, nine-color periods, and odd-circumference obstruction.

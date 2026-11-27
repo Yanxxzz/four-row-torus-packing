@@ -1,0 +1,13 @@
+gap 2, core 50a, feasible True
+  margin 1, candidates 6, survivors 6, direct tests 6
+  margin 2, candidates 16, survivors 9, direct tests 15
+  margin 3, candidates 46, survivors 3, direct tests 15
+  margin 4, candidates 11, survivors 0, direct tests 3
+gap 3, core 5285, feasible True
+  margin 1, candidates 10, survivors 9, direct tests 10
+  margin 2, candidates 21, survivors 12, direct tests 21
+  margin 3, candidates 79, survivors 5, direct tests 22
+  margin 4, candidates 15, survivors 0, direct tests 5
+gap 5, core 528285, feasible False
+gap 6, core 528141a, feasible False
+PASS: no phase-changing gap survives.

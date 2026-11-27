@@ -1,0 +1,105 @@
+\section{Lower bounds at finite circumferences}\label{sec:finite}
+\subsection{Capacities and the covering recurrence}
+For $U\subseteq V_q$ define the admissible color classes and their capacity by
+\[
+ \mathcal P_i(U)=\{S\subseteq U\mid d_q(x,y)>i\ \text{for all }x\ne y\in S\},
+ \qquad \alpha_i(U)=\max_{S\in\mathcal P_i(U)}|S|.
+\]
+For $v\in U$ let $L_i(v)=\{w\in V_q:d_q(v,w)>i\}$. Partitioning admissible sets according to whether they contain $v$ gives
+\begin{equation}
+ \alpha_i(\varnothing)=0,\qquad
+ \alpha_i(U)=\max\{\alpha_i(U\setminus\{v\}),\,1+\alpha_i(U\cap L_i(v))\}.
+ \label{eq:cap}
+\end{equation}
+Let $I=c^{-1}(1)$ and write $N[I]$ for its closed neighborhood. Recoloring any $v\notin N[I]$ with $1$ preserves independence and shrinks another color class. Thus we may take $N[I]=V_q$. Each label $i\ge\Delta=2+\lfloor q/2\rfloor$, the diameter, occurs at most once. Put
+\[
+ s=\max(0,k-\Delta+1),\qquad J=\{2,\ldots,\min(k,\Delta-1)\},\qquad
+ L=4q-s-\sum_{i\in J}\alpha_i(V_q).
+\]
+Since $4q\le |I|+s+\sum_{i\in J}\alpha_i(V_q)$, we have $|I|\ge L$. Let $C_s(U,J')$ mean that labels in $J'\subseteq J$ and $s$ singleton labels suffice on $U$. For any $i\in J'\ne\varnothing$,
+\begin{align}
+ C_s(U,\varnothing)&=\mathbf1_{\{|U|\le s\}},\notag\\
+ C_s(U,J')&=\bigvee_{S\in\mathcal P_i(U)}
+                C_s(U\setminus S,J'\setminus\{i\}),\label{eq:cover}\\
+ |U|>s+\sum_{j\in J'}\alpha_j(U)&\ \Longrightarrow\ C_s(U,J')=0.\notag
+\end{align}
+A completion selects its actual $i$-class in the second line, and every successful branch produces a completion. Let $\Gamma_q$ act by translations and reflections in each coordinate. Taking one representative per orbit, put
+\[
+ \mathcal I_{q,k}=
+ \{I\in\mathcal P_1(V_q)\mid N[I]=V_q,\ |I|\ge L\}/\Gamma_q .
+\]
+Distance invariance under $\Gamma_q$ gives the full lower-bound test
+\begin{equation}
+ \mathcal A_k(G_q)\ne\varnothing
+ \quad\Longleftrightarrow\quad
+ \bigvee_{I\in\mathcal I_{q,k}} C_s(V_q\setminus I,J)=1 .
+ \label{eq:finite-decision}
+\end{equation}
+
+\subsection{The extremal width eleven}
+Take $q=11$ and $k=13$. Applying \eqref{eq:cap} on $V_{11}$ gives
+\[
+ \Delta=7,\qquad s=7,\qquad
+ (\alpha_2,\ldots,\alpha_6)=(7,4,3,2,2),\qquad L=44-7-18=19.
+\]
+Write $S_j\subseteq\mathbb Z_4$ for the rows occupied by $I$ in column $j$, with mask $m_j=\sum_{r\in S_j}2^r$. Independence and maximality give, with cyclic indices,
+\begin{align}
+ m_j\in\{0,1,2,4,8,5,10\},&\qquad S_j\cap S_{j+1}=\varnothing,\notag\\
+ S_{j-1}\cup S_j\cup(S_j-1)\cup(S_j+1)\cup S_{j+1}
+ &=\mathbb Z_4. \label{eq:mask}
+\end{align}
+Since $|I|\ge19>11$, some column contains two vertices. By symmetry fix $m_0=5$. Enumerate \eqref{eq:mask} column by column, discarding a prefix of $j$ columns and weight $w$ if $w+2(11-j)<19$. The closing tests leave $28$ words in the following two orbits, where $\mathtt a=10$ and $U=V_{11}\setminus I$.
+\begin{center}\small
+\begin{tabular}{@{}lrrc@{}}\toprule
+Representative&Anchored words&$|I|$&$(\alpha_i(U))_{i=2}^6$\\\midrule
+\texttt{5a5a5a5a5a0}&10&20&$(6,4,2,2,2)$\\
+\texttt{5a5a5a5a528}&18&20&$(6,4,2,2,2)$\\\bottomrule
+\end{tabular}
+\end{center}
+Both rows give the same obstruction to thirteen colors.
+\[
+ |I|+s+\sum_{i=2}^6\alpha_i(U)=20+7+6+4+2+2+2=43<44.
+\]
+The following matrix satisfies the fourteen-color test \eqref{eq:dist}, so $f(11)=14$.
+\[\gridwitness\]
+
+\subsection{Finite table and saturated capacities}
+For $3\le q\le19$ take $k$ one below the claimed entry in Table~\ref{tab:small}. The right side of \eqref{eq:finite-decision} is zero in every case. The numbers of first-class orbits are given below. The matching upper witnesses are in \texttt{finite-table.json}.
+\[
+\begin{array}{c|rrrrrrrrr}
+q&3&4&5&6&7&8&9&10&11\\
+|\mathcal I_{q,k}|&0&0&0&1&0&1&2&1&2\\[2pt]\hline
+q&12&13&14&15&16&17&18&19&\\
+|\mathcal I_{q,k}|&2&2&22&2&1&19&288&21&
+\end{array}
+\]
+The entries $f(4)=7$ and $f(16)=9$ reproduce~\cite[Proposition 7.2]{goddard} for $G_4\cong Q_4$ and~\cite{jjj}, respectively. At $k=10$ the widths $21,22,25,27$ have $24,36,447,533$ first-class orbits. None completes, and each width has an eleven-color witness.
+
+For the exclusions at $q=23,30$ we have $s=0$. If $U=V_q\setminus I$ and $\sum_{i\in J}\alpha_i(U)=|U|$, each class must attain capacity. Write $\mathcal M_i=\{S\in\mathcal P_i(U):|S|=\alpha_i(U)\}$. Then $C_0(U,J)=1$ exactly when the following system is feasible.
+\begin{equation}
+ \begin{aligned}
+ y_{i,S}&\in\{0,1\} &&(i\in J,\ S\in\mathcal M_i),\\
+ \sum_{S\in\mathcal M_i}y_{i,S}&=1 &&(i\in J),\\
+ \sum_{i\in J}\ \sum_{\substack{S\in\mathcal M_i\\v\in S}}y_{i,S}&=1 &&(v\in U).
+ \end{aligned}\label{eq:exact-cover}
+\end{equation}
+Put $\sigma(I)=\sum_{i\in J}\alpha_i(U)-|U|$. Filtering by \eqref{eq:cap} and testing \eqref{eq:exact-cover} for the representatives with $\sigma=0$ gives
+\[
+\begin{array}{cc|r|rr|r}
+q&k&|\mathcal I_{q,k}|&\#(\sigma>0)&\#(\sigma=0)&\#(C_0=1)\\\hline
+23&11&370&0&2&0\\
+30&10&212\,414&0&19&0
+\end{array}
+\]
+For both surviving classes at $q=23$, $(\alpha_i(U))_{i=2}^{11}=(12,10,6,5,4,3,2,2,2,2)$, with sum $48=|U|$. At $q=30$ the full-graph capacities are
+\[
+ (\alpha_i(V_{30}))_{i=2}^{10}=(20,14,10,7,6,4,4,3,3),
+ \qquad |I|\ge120-71=49 .
+\]
+Of the nineteen saturated orbits, eighteen have $|I|=56$ and one has $|I|=57$. The corresponding seeds in Table~\ref{tab:widths} give the matching upper bounds. Thus $f(23)=12$ and $f(30)=11$.
+
+There is also a direct exclusion when $I$ is a full checkerboard at width $30$. Suppose color $i\in\{2t,2t+1\}$ occurs $m_i\ge2$ times on its complement. Distances there are even, so each successive forward column gap is at least $(2t+2)-2=2t$. If $2t\mid30$ and every gap is tight, every row increment is $2\bmod4$. Closure requires $2m_i\equiv0\pmod4$, whereas $30/(2t)$ is odd for $2t=2,6,10$. Consequently
+\[
+ (m_i)_{i=2}^{10}\le(14,14,7,7,4,4,3,3,2)
+ \quad\Longrightarrow\quad \sum_{i=2}^{10}m_i\le58<60=|V_{30}\setminus I|.
+\]

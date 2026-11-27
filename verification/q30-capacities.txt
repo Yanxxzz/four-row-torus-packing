@@ -1,0 +1,40 @@
+global 3 2460
+global 4 12
+global 5 840
+global 6 20
+global 7 26880
+global 8 660
+global 9 6880
+global 10 1080
+survivor 56 120 5a5a5a5a5a5a5a5a5a5a5a5a5a50a0
+survivor 57 120 5a5a5a5a5a5a5a5a5a5a5a5a5a5282
+survivor 56 120 5a5a5a5a5a5a5a5a5a5a5a5a5a05a0
+survivor 56 120 5a5a5a5a5a5a5a5a5a5a5a5a5a0528
+survivor 56 120 5a5a5a5a5a5a5a5a5a5a5a5a5a1428
+survivor 56 120 5a5a5a5a5a5a5a5a5a5a5a5a50a5a0
+survivor 56 120 5a5a5a5a5a5a5a5a5a5a5a5a50a528
+survivor 56 120 5a5a5a5a5a5a5a5a5a5a5a5a528528
+survivor 56 120 5a5a5a5a5a5a5a5a5a5a5a5a528582
+survivor 56 120 5a5a5a5a5a5a5a5a5a5a5a5a05a5a0
+survivor 56 120 5a5a5a5a5a5a5a5a5a5a5a5a05a528
+survivor 56 120 5a5a5a5a5a5a5a5a5a5a5a5a14a528
+survivor 56 120 5a5a5a5a5a5a5a5a5a5a5a50a5a5a0
+survivor 56 120 5a5a5a5a5a5a5a5a5a5a5a50a5a528
+survivor 56 120 5a5a5a5a5a5a5a5a5a5a5a5285a528
+survivor 56 120 5a5a5a5a5a5a5a5a5a5a5a5285a582
+survivor 56 120 5a5a5a5a5a5a5a5a5a5a5a05a5a528
+survivor 56 120 5a5a5a5a5a5a5a5a5a5a5a14a5a528
+survivor 56 120 5a5a5a5a5a5a5a5a5a5a5285a5a582
+Examined 212414 orbits. Survivors 19
+class 49 175076 0 72507120
+class 50 26955 0 10478040
+class 51 1853 0 654400
+class 52 7498 0 2515620
+class 53 931 0 309720
+class 54 50 0 11880
+class 55 1 0 120
+class 56 48 18 7170
+class 57 1 1 120
+class 58 0 0 0
+class 59 0 0 0
+class 60 1 0 2
