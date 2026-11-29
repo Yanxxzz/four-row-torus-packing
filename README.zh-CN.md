@@ -1,6 +1,6 @@
 # 四行环面网格的填充色数
 
-**王嘉昊（Wang Jia Hao）** · [中文论文](pdf/paper-zh.pdf) · [英文论文](pdf/paper-en.pdf) · [English](README.md) · [版本下载](https://github.com/Yanxxzz/four-row-torus-packing/releases/tag/v1.0.0)
+**王嘉昊（Wang Jia Hao）** · [中文论文](pdf/paper-zh.pdf) · [英文论文](pdf/paper-en.pdf) · [Lean 形式证明](lean/) · [English](README.md) · [版本下载](https://github.com/Yanxxzz/four-row-torus-packing/releases/tag/v1.1.0)
 
 在四行、$q$ 列的格子中填正整数，上下相接，左右也相接。如果两格都填 $i$，那么沿网格从一格走到另一格至少需要 $i+1$ 步。这篇论文确定了每个列数 $q\ge3$ 所需的最小数字上限 $f(q)$。
 
@@ -15,6 +15,29 @@
 ![四行十一列的最优填法，第 2 行第 9 列（从零计数）为数字 14。](figures/width-11.png)
 
 图中矩阵给出 14 的上界。第 3.2 节证明，只允许使用数字 1 至 13 时，两种可能的首色布局都至多覆盖 43 格，而环面共有 44 格。
+
+## 用 Lean 核验
+
+在安装 Lean 4.19.0 的环境中，从仓库根目录执行以下三行。第一条进入证明项目，第二条从源码核验整篇论文的定理，第三条列出各定理的公理依赖。证明涵盖所有列数的分类、最小最终周期及起点、二十列窗口、九色填法的两种计数和固定模板中第十色的最少用量。[定理与论文对照](lean/README.md) · [逐项核验记录](lean/audit.txt)
+
+~~~sh
+cd lean
+lake build
+lake env lean Audit.lean
+~~~
+
+| 论文位置 | 已形式化的结论 |
+|---|---|
+| 定理 1.1 | 每个 $q\ge3$ 的精确值，最小最终周期 16，最早起点 31。[完整分类](lean/Paper.lean) |
+| 引理 2.1 | 核验有限个拼接处即可把构造延长任意多个周期。[拼接引理](lean/Paper/Seam.lean) |
+| 引理 4.1 | 二十列窗口的中央八列恰有一个 9。两个十九列反例给出左右边界。[窗口及反例](lean/FourRow.lean) |
+| 定理 4.2 | 圆柱上的 9 每隔八列出现在对面一行。对 $q\ge10$，环面有九色填法当且仅当 $16\mid q$。[圆柱](lean/Recheck/Cylinder.lean) · [环面](lean/Recheck/Nine.lean) |
+| 定理 4.3 | 在 $q=16s$ 处有 $8(64+16\cdot4^s)$ 个带标号的九色填法，每个填法的前三个色类确定唯一平移模板。[计数](lean/Paper/AllNine.lean) · [模板唯一性](lean/Paper/Rigidity.lean) |
+| 定理 5.1 | 奇数 $q\ge11$ 时十色不足。奇数 $q\ge25$ 时恰需十一色。[奇数列障碍](lean/Paper/Odd.lean) |
+| 引理 A.1 | 固定模板的九色补全中，每四个连续空位对至少含一个 9。[四对空位](lean/Paper/SingleTen.lean) |
+| 定理 A.2 | 设 $4\mid q$ 且 $q\ge12$。固定模板在 $q=16s$ 时有 $64+16\cdot4^s$ 个九色补全，其余列数为零。若 $q\ge16$，颜色 10 的最少用量在 $16\mid q$ 时为零，其余为二。[补全计数](lean/Paper/Fixed.lean) · [最少用量](lean/Paper/Defect.lean) |
+
+十色障碍在 Lean 中由整数权重证书证明，九色计数由十六列块的穷尽分类推出。原文转移图的轨道数和矩阵迹另附复算程序。部分有限枚举使用 `native_decide`，其公理依赖中列有 `Lean.ofReduceBool`。[整数证书](lean/Paper/WeightedData.lean) · [十六列块](lean/Paper/BlockGraph.lean) · [逐项核验记录](lean/audit.txt)
 
 ## 复算
 

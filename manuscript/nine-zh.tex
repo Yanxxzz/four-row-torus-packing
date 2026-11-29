@@ -1,4 +1,6 @@
 \section{九色填法的周期与计数}\label{sec:nine}
+\input{local-zh.tex}
+\subsection{带标号填法的计数}
 \begin{theorem}\label{thm:nine}
 行、列和颜色均带标号。对 $q\ge10$，
 \[
@@ -11,18 +13,7 @@
 当 $q=16s$ 时，每个九色填法的前三色均为附录~\ref{sec:template} 中模板 $F$ 的一个对称像。
 \end{theorem}
 \begin{proof}
-在无限圆柱 $C_4\prodg\mathbb Z$ 上置 $d_\infty((r,j),(s,h))=\delta_4(r,s)+|j-h|$。若 $\pi_q(r,j)=(r,j\bmod q)$，则
-\begin{equation}
- d_q(\pi_q u,\pi_q v)=\min_{a\in\mathbb Z}d_\infty\bigl(u,v+(0,aq)\bigr).
- \label{eq:lift}
-\end{equation}
-同一顶点的两个不同提升相距至少 $q$。因此 $q>k$ 时，$\mathcal A_k(G_q)$ 与带起点的 $q$ 周期圆柱填法一一对应。这里“$q$ 周期”允许最小周期整除 $q$。
-
-令 $W_h$ 为 $h$ 个连续列的全部合法九色词。由左向右逐格赋值。若 $D$ 是已赋值的顶点集，则下一顶点 $v$ 的可取值集合为
-\[
- \{i\in[9]\mid \min_{u\in D,\,c(u)=i}d_\infty(u,v)>i\}.
-\]
-依此递推，得到
+当 $16\nmid q$ 时，定理~\ref{thm:nine-spacing} 已给出计数为零。为求 $q=16s$ 时的填法数，令 $W_h$ 为 $h$ 个连续列的合法九色词集。在式~\eqref{eq:local-branch} 中取 $k=9$、$\rho_i=i$，得到
 \[
 \begin{aligned}
  (|W_h|)_{h=1}^{5}&=(3\,136,\ 855\,120,\ 10\,202\,520,\ 16\,799\,040,\ 12\,301\,920),\\

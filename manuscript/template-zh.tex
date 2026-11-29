@@ -26,6 +26,7 @@
  \qquad(q\ge16).
  \end{aligned}
 \]
+\input{pairs-local-zh.tex}
 \begin{samepage}
 \begin{theorem}\label{thm:defect}
 对上述周长，九色补全数为
@@ -112,3 +113,10 @@ $B_{36}$&\texttt{45 67 54 98 45 67 54 89 46 5A 74 65 98 57 46 A5 74 89}&2\\\bott
 \]
 若 $16\mid q$，式~\eqref{eq:template-count} 给出 $D(q)=0$。若 $16\nmid q$，式~\eqref{eq:template-count} 排除零次，式~\eqref{eq:one-ten} 排除一次，而表~\ref{tab:pairs} 达到两次。故 $D(q)=2$。
 \end{proof}
+
+\smallskip\noindent\textbf{从固定布局回到任意周长。}\enspace
+设 $q\ge10$ 且 $G_q$ 有九色填法。按式~\eqref{eq:lift} 展开到圆柱，再将同一填法重复到 $G_{16q}$。在这个周长上，正数计数式~\eqref{eq:nine-count} 和~\eqref{eq:template-count} 给出
+\[
+ |\mathcal A_9(G_{16q})|=8N_F(16q).
+\]
+模板 $F$ 的八个平移像的补全集两两不交，故重复后的填法必延拓其中之一。这一步只使用十六的倍数处的计数。回到圆柱，任意八个连续列恰含四个连续空位对，由引理~\ref{lem:four-pairs}，其中必有 $9$。八列的直径至多为 $7+2=9$，故恰有一个 $9$。再按定理~\ref{thm:nine-spacing} 的换行与闭合推导，即得式~\eqref{eq:nine-positions} 及 $16\mid q$。因此在已知上述正数计数后，只需手算四对空位的分支即可再次推出整除性。

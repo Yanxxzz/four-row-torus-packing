@@ -1,0 +1,82 @@
+\subsection{相邻两个 9 的位置}\label{sec:local-nine}
+行号按模 $4$ 取值，列号从 $0$ 起算。每个四位串自上而下记录一列，各列从左向右排列。开条带 $C_4\prodg P_n$ 上的距离为
+\[
+ d((r,j),(s,t))=d_\infty((r,j),(s,t))=\delta_4(r,s)+|j-t|.
+\]
+
+\begin{lemma}[二十列窗口]\label{lem:twenty}
+在 $C_4\prodg P_{20}$ 的任一九色填法中，第 $6$ 至 $13$ 列恰有一个 $9$。这八列左右各留六列即可得到结论。若一侧留六列、另一侧只留五列，结论可能失效。
+\end{lemma}
+\begin{proof}
+八个连续列中任意两点的距离至多为 $7+2=9$，故其中至多有一个 $9$。假设正中八列没有 $9$，则它们构成一个八色窗口。下面的有限递推允许窗口采用任意合法布局。
+
+设 $D$ 为已填位置集，颜色为 $[k]$，颜色 $i$ 的排斥半径为 $\rho_i$。下一位置 $v$ 的候选集为
+\begin{equation}
+ B(D,v)=\{i\in[k]:\min_{u\in D,\ c(u)=i}d(u,v)>\rho_i\},
+ \qquad \min\varnothing=\infty .\label{eq:local-branch}
+\end{equation}
+对 $B(D,v)$ 中的每个值分别延伸。新增约束只涉及 $v$，故按 $|D|$ 归纳，每种合法补全恰出现一次。取 $k=8$、$\rho_i=i$，逐列从上到下填入。长度从一列至八列的前缀数依次为
+\[
+ (1\,764,\ 176\,880,\ 555\,920,\ 375\,552,\ 116\,448,\ 42\,464,\ 10\,064,\ 448).
+\]
+令 $a\in\{4,5\}$、$b\in\{6,7\}$，记 $\bar a=9-a$、$\bar b=13-b$。星号处可取任意值。考虑四个七列矩阵
+\begin{equation}
+ M_{ab}=
+ \begin{pmatrix}
+ a&1&\bar a&1&8&1&b\\
+ *&3&1&2&1&3&*\\
+ b&1&\bar b&1&a&1&\bar a\\
+ 1&2&1&3&1&2&1
+ \end{pmatrix}.\label{eq:seven-motif}
+\end{equation}
+对每个八列词施行行变换 $r\mapsto d\pm r$（$d\in\mathbb Z_4$）和列序反转，取字典序最小的像为代表。对每个代表的各个像，分别取第 $0$ 至 $6$ 列和第 $1$ 至 $7$ 列，与式~\eqref{eq:seven-motif} 逐格比较，得到
+\[
+ \#\{\text{代表}\}=28,\qquad
+ \#\{\text{各个像均未匹配任何矩阵的代表}\}=0 .
+\]
+复核材料逐项列出这 $28$ 个代表和各自匹配的 $(a,b)$。
+
+将匹配的七列按式~\eqref{eq:seven-motif} 定向。把 $(a,\bar a,b,\bar b)$ 依次改记为 $(4,5,6,7)$，擦去两个星号处的值，并取
+\[
+ (\rho_1,\ldots,\rho_9)=(1,2,3,4,4,6,6,8,9).
+\]
+各半径均不超过对应颜色原来的半径，所以原填法的每个延伸都给出这个残缺矩阵 $M_{46}$ 的一个延伸。将矩阵的列编为 $0,\ldots,6$。由式~\eqref{eq:local-branch}，向右添 $h=0,\ldots,5$ 个整列所得的词数依次为 $1,25,84,62,16,10$。能添满五列的十种结尾为
+\[
+ \begin{array}{ccccc@{\qquad}l}
+ 1213&4191&1312&5171&12z3&z\in\{1,4,6,8\},\\
+ x213&7191&1312&5141&12z3&x\in\{1,4\},\ z\in\{1,6,8\}.
+ \end{array}
+\]
+取下一列的首格 $v=(0,12)$，记 $d_i=\min_{c(u)=i} d(u,v)$，其中 $u$ 遍历已填位置。对十种结尾逐一取最近距离，各分量的最大值给出
+\[
+ (d_i)_{i=1}^9\ \le\ (1,2,2,4,2,6,4,8,6)\ \le\ (\rho_i)_{i=1}^9 .
+\]
+因此 $B(D,v)=\varnothing$。无论取哪个方向，位于正中八列内的七列矩阵之后至少还有六列，与第六列首格无色可填矛盾。
+
+再看十九列的情形。偶数列依次交替填 $2131,3121$，第 $0$ 列取 $2131$。第 $2j+1$ 列填 $1u_j1v_j$，其中
+\[
+ (u_jv_j)_{j=0}^{8}=(58,74,95,46,57,84,65,49,57).
+\]
+颜色 $1$ 至 $9$ 各自的最小同色距离依次为 $(2,4,4,6,6,8,8,12,12)$，故填法合法。两个 $9$ 位于第 $5$、$15$ 列。第 $6$ 至 $13$ 列没有 $9$，其左右分别余六列、五列。反转列序可交换两侧。
+\end{proof}
+
+\begin{theorem}[颜色 9 的位置]\label{thm:nine-spacing}
+无限圆柱 $C_4\prodg\mathbb Z$ 的任一九色填法都满足
+\begin{equation}
+ c^{-1}(9)=\{(r+2n,\ t+8n):n\in\mathbb Z\}\label{eq:nine-positions}
+\end{equation}
+其中 $t\in\{0,\ldots,7\}$，$r\in\mathbb Z_4$。特别地，若 $q\ge10$ 且 $G_q$ 有九色填法，则 $16\mid q$。
+\end{theorem}
+\begin{proof}
+令 $I_j$ 为第 $j$ 列含 $9$ 的示性函数。由引理~\ref{lem:twenty}，每个 $j$ 都满足 $\sum_{h=0}^7 I_{j+h}=1$。相邻两式相减得 $I_{j+8}=I_j$。设第 $t+8n$ 列的 $9$ 位于第 $r_n$ 行，则
+\[
+ 9<8+\delta_4(r_n,r_{n+1})\le 10
+ \quad\Longrightarrow\quad r_{n+1}=r_n+2\pmod4 .
+\]
+这就给出了式~\eqref{eq:nine-positions}。对投影 $\pi_q(r,j)=(r,j\bmod q)$，有
+\begin{equation}
+ d_q(\pi_q u,\pi_q v)=\min_{a\in\mathbb Z} d\bigl(u,v+(0,aq)\bigr).
+ \label{eq:lift}
+\end{equation}
+同一顶点的两个不同提升相距至少 $q$。因此 $q>k$ 时，$G_q$ 的 $k$ 色填法与固定列起点的 $q$ 周期圆柱填法一一对应。取 $k=9$、$q\ge10$，平移 $q$ 列必须保持式~\eqref{eq:nine-positions} 中的点集，于是 $q=8m$ 且 $2m\equiv0\pmod4$，故 $16\mid q$。
+\end{proof}

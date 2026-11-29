@@ -21,9 +21,9 @@
 \newtheorem{lemma}[theorem]{引理}
 \newcommand{\sref}[1]{第\,\ref{#1}\,节}
 \begin{document}
-\PaperTitle{四行环面网格的填充色数}{王嘉昊}{2026 年 11 月 27 日}
+\PaperTitle{四行环面网格的填充色数}{王嘉昊}{2026 年 11 月 30 日}
 \begin{papersummary}{摘要}
-设 $C_q$ 为 $q$ 阶简单圈，$\square$ 表示图的笛卡尔积。本文确定所有 $q\ge3$ 对应的填充色数 $f(q)=\pc(C_4\prodg C_q)$。从 $31$ 列起，$q$ 为奇数时恰需十一色，$16\mid q$ 时恰需九色，其余偶数列恰需十色。全族的最大值为 $14$，仅在 $q=11$ 取得。证明将九色周期填法与有限有向图的闭游走一一对应，并用至多十二列的窗口排除奇数 $q\ge11$ 的十色填法。其余小周长的下界由有限覆盖递推与精确覆盖检验给出。
+设 $C_q$ 为 $q$ 阶简单圈，$\square$ 表示图的笛卡尔积。本文确定所有 $q\ge3$ 对应的填充色数 $f(q)=\pc(C_4\prodg C_q)$。从 $31$ 列起，$q$ 为奇数时恰需十一色，$16\mid q$ 时恰需九色，其余偶数列恰需十色。全族的最大值为 $14$，仅在 $q=11$ 取得。对二十列窗口的分析表明，无限圆柱上相邻两个 $9$ 的列号恰差八，且分处相对的两行，因此其九色填法的任一周期均为十六的倍数。有限有向图的闭游走给出九色周期填法的个数。对奇数周长 $q\ge11$，至多十二列的窗口即可排除十色填法。
 \par\small\textbf{关键词}\enspace 填充染色，图的笛卡尔积，环面网格，转移矩阵
 \qquad\textbf{MSC 2020}\enspace 05C15，05C12
 \end{papersummary}
@@ -38,7 +38,9 @@
 \input{template-zh.tex}
 \begin{samepage}
 \section*{计算材料与作者说明}
-随文材料提供构造矩阵、枚举程序及其运行记录。程序及数据归档于\href{https://github.com/Yanxxzz/four-row-torus-packing/releases/tag/v1.0.0}{配套仓库 v1.0.0}。九列转移图见 \texttt{nine\_windows.cpp}，奇数列的逐层枚举见 \texttt{certificate\_parity.py}，表~\ref{tab:sat} 的独立检验见 \texttt{audit\_local\_sat.py}。
+随文的 Lean~4.19.0 项目从图上的游走定义出发，证明定理~\ref{thm:classification}、\ref{thm:nine-spacing}、\ref{thm:nine}、\ref{thm:odd} 和~\ref{thm:defect}。计数证明将一个 $9$ 固定在原点，列出可以出现的全部十六列块。十色下界通过空位的整数权重排除局部填法。\texttt{Paper.lean} 汇集这些证明。有限检验中使用的 \texttt{native\_decide} 通过 \texttt{Lean.ofReduceBool} 调用原生编译器。\texttt{Audit.lean} 列出各结论的公理依赖。
+
+独立程序 \texttt{local\_window.cpp} 与 \texttt{local\_window\_sat.py} 均检出八列的 $448$ 种八色填法，并排除二十列窗口中的反例。构造矩阵、九列转移图及奇数周长证书见\href{https://github.com/Yanxxzz/four-row-torus-packing/releases/tag/v1.1.0}{配套仓库 v1.1.0}。
 
 OpenAI ChatGPT 参与了推导、编程和计算核验。本文作者王嘉昊参与研究并负责全文复核。
 \par\end{samepage}

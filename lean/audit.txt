@@ -1,0 +1,79 @@
+FourRow.windowSearch_empty : FourRow.Search.windowTest = false
+FourRow.twentyColumnWindow_graph (c : FourRow.Vertex 20 → Nat) (hc : FourRow.GraphPacking (FourRow.stripEdge 20) c) :
+  ∃ u, (FourRow.Middle u ∧ c u = 9) ∧ ∀ (v : FourRow.Vertex 20), FourRow.Middle v → c v = 9 → v = u
+FourRow.nineteenColumnWitness_graph :
+  ∃ c, FourRow.GraphPacking (FourRow.stripEdge 19) c ∧ ∀ (v : FourRow.Vertex 19), 6 ≤ ↑v.fst → ↑v.fst < 14 → c v ≠ 9
+FourRow.nineteenColumnReflected_graph :
+  ∃ c, FourRow.GraphPacking (FourRow.stripEdge 19) c ∧ ∀ (v : FourRow.Vertex 19), 5 ≤ ↑v.fst → ↑v.fst < 13 → c v ≠ 9
+FourRow.next_nine_graph {q : Nat} (hq : 10 ≤ q) {c : FourRow.Vertex q → Nat}
+  (hc : FourRow.GraphPacking (FourRow.torusEdge q) c) (j : Nat) (r : Fin 4) (hn : c (FourRow.point hq j r) = 9) :
+  c (FourRow.point hq (j + 8) (FourRow.opposite r)) = 9
+FourRow.sixteen_dvd_of_torus_nine {q : Nat} (hq : 10 ≤ q) (h : ∃ c, FourRow.GraphPacking (FourRow.torusEdge q) c) :
+  16 ∣ q
+FourRow.sixteenColumnExample_graph : ∃ c, FourRow.GraphPacking (FourRow.torusEdge 16) c
+'FourRow.graphPacking_strip_iff' depends on axioms: [propext, Quot.sound]
+'FourRow.graphPacking_torus_iff' depends on axioms: [propext, Quot.sound]
+'FourRow.Search.counterexample_survives' depends on axioms: [propext, Quot.sound]
+'FourRow.windowSearch_empty' depends on axioms: [propext, Lean.ofReduceBool]
+'FourRow.twentyColumnWindow_graph' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'FourRow.nineteenColumnWitness' does not depend on any axioms
+'FourRow.nineteenColumnWitness_graph' depends on axioms: [propext, Quot.sound]
+'FourRow.nineteenColumnReflected_graph' depends on axioms: [propext, Quot.sound]
+'FourRow.next_nine_graph' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'FourRow.period_from_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRow.sixteen_dvd_of_torus_nine' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'FourRow.example16_packing' does not depend on any axioms
+'FourRow.sixteenColumnExample_graph' depends on axioms: [propext, Quot.sound]
+FourRow.cylinder_eight (c : FourRow.CylinderVertex → Nat) (hc : FourRow.GraphPacking FourRow.cylinderEdge c) (a : Int) :
+  ∃ u,
+    (a ≤ u.fst ∧ u.fst < a + 8 ∧ c u = 9) ∧ ∀ (v : FourRow.CylinderVertex), a ≤ v.fst → v.fst < a + 8 → c v = 9 → v = u
+FourRow.cylinder_nine_positions (c : FourRow.CylinderVertex → Nat) (hc : FourRow.GraphPacking FourRow.cylinderEdge c) :
+  ∃ t r, ∀ (j : Int) (s : Fin 4), c (j, s) = 9 ↔ ∃ n, j = ↑↑t + 8 * n ∧ ↑↑s = (↑↑r + 2 * n) % 4
+FourRow.nine_iff_sixteen_dvd {q : Nat} (hq : 10 ≤ q) : FourRow.Admits q 9 ↔ 16 ∣ q
+FourRow.exact_nine_iff_sixteen_dvd {q : Nat} (hq : 10 ≤ q) : FourRow.ExactNumber q 9 ↔ 16 ∣ q
+FourRow.finite_table_upper {q : Nat} (hlo : 3 ≤ q) (hhi : q ≤ 30) : FourRow.Admits q (FourRow.tableBound q)
+FourRow.eight_column_exception : FourRow.Admits 8 9 ∧ ¬16 ∣ 8
+FourRow.four_exact_ten :
+  FourRow.ExactNumber 20 10 ∧ FourRow.ExactNumber 24 10 ∧ FourRow.ExactNumber 26 10 ∧ FourRow.ExactNumber 28 10
+'FourRow.cylinder_eight' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'FourRow.cylinder_shift_eight' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'FourRow.cylinder_nine_positions' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'FourRow.nine_palette_used' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'FourRow.nine_lower_bound' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'FourRow.nine_of_multiple_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRow.nine_iff_sixteen_dvd' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'FourRow.exact_nine_iff_sixteen_dvd' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'FourRow.ten_lower_of_not_sixteen' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'FourRow.finite_table_upper' depends on axioms: [propext, Quot.sound]
+'FourRow.eight_column_exception' depends on axioms: [propext, Quot.sound]
+'FourRow.four_exact_ten' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'FourRow.Paper.seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRow.Paper.all_upper' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'FourRow.Paper.full_classification' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'FourRow.Paper.eventual_exact' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'FourRow.Paper.period_and_onset' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'FourRow.Paper.fourteen_maximum' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'FourRow.Paper.restricted_maxima' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'FourRow.Paper.no_odd_ten' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'FourRow.Paper.odd_exact' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'FourRow.Paper.checkerboard_after_maximizing' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Quot.sound]
+'FourRow.Paper.Anchor.center_catalog' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'FourRow.Paper.labeled_nine_count' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'FourRow.Paper.no_nine_count' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'FourRow.Paper.unique_template' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'FourRow.Paper.exactly_eight_templates' depends on axioms: [propext, Quot.sound]
+'FourRow.Paper.hole_support' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'FourRow.Paper.four_pairs' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'FourRow.Paper.fixed_nine_count' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'FourRow.Paper.fixed_nine_empty' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'FourRow.Paper.one_ten_forces_period' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'FourRow.Paper.single_attainable' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'FourRow.Paper.fixed_defect' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'FourRow.Paper.hole_distances' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'FourRow.Paper.class_distances' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'FourRow.Paper.PairGraph.ordinary_table' depends on axioms: [Lean.ofReduceBool]
+'FourRow.Paper.PairGraph.marked_table' depends on axioms: [Lean.ofReduceBool]
+'FourRow.Paper.PairGraph.seven_equals_fifteen' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]

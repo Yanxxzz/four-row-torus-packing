@@ -1,0 +1,82 @@
+\subsection{The spacing of the nines}\label{sec:local-nine}
+Number the rows $0,1,2,3$ cyclically. A word is a sequence of columns read from left to right. Within a column the digits are given in row order. On the strip $C_4\prodg P_n$ write
+\[
+ d((r,j),(s,t))=d_\infty((r,j),(s,t))=\delta_4(r,s)+|j-t|.
+\]
+
+\begin{lemma}[Twenty-column window]\label{lem:twenty}
+In every packing nine-coloring of $C_4\prodg P_{20}$, exactly one vertex in columns $6,\ldots,13$ has label nine. Six columns of margin on each side suffice. Margins of six and five can fail.
+\end{lemma}
+\begin{proof}
+Two vertices in eight consecutive columns are at distance at most $7+2=9$, so at most one can have label nine. Suppose that the middle eight columns omit nine. The following finite calculation starts with all eight-colorings of those columns.
+
+For an assigned set $D$, a palette $[k]$ and exclusion radii $\rho_i$, append a vertex $v$ by branching over
+\begin{equation}
+ B(D,v)=\{i\in[k]:\min_{u\in D,\ c(u)=i}d(u,v)>\rho_i\},
+ \qquad \min\varnothing=\infty .\label{eq:local-branch}
+\end{equation}
+At each step only pairs containing $v$ acquire a new constraint. Induction on $|D|$ therefore generates every legal completion exactly once. With $k=8$, $\rho_i=i$, fill successive columns in row order. The numbers of completed prefixes of lengths one through eight are
+\[
+ (1\,764,\ 176\,880,\ 555\,920,\ 375\,552,\ 116\,448,\ 42\,464,\ 10\,064,\ 448).
+\]
+For $a\in\{4,5\}$ and $b\in\{6,7\}$ put $\bar a=9-a$ and $\bar b=13-b$. Let a star match any entry. Define
+\begin{equation}
+ M_{ab}=
+ \begin{pmatrix}
+ a&1&\bar a&1&8&1&b\\
+ *&3&1&2&1&3&*\\
+ b&1&\bar b&1&a&1&\bar a\\
+ 1&2&1&3&1&2&1
+ \end{pmatrix}.\label{eq:seven-motif}
+\end{equation}
+For each eight-column word take the lexicographically least image under $r\mapsto d\pm r$ ($d\in\mathbb Z_4$) and column reversal. For each representative compare columns $0,\ldots,6$ and $1,\ldots,7$ of all its images with the four matrices in \eqref{eq:seven-motif}. The calculation gives
+\[
+ \#\{\text{representatives}\}=28,\qquad
+ \#\{\text{representatives with no match}\}=0 .
+\]
+The supplement lists all 28 representatives and a matching pair $(a,b)$ for each.
+
+Orient a match as displayed. Rename $(a,\bar a,b,\bar b)$ as $(4,5,6,7)$, erase the two starred entries, and use the radii
+\[
+ (\rho_1,\ldots,\rho_9)=(1,2,3,4,4,6,6,8,9).
+\]
+Each radius is at most the original radius of the corresponding label. Every actual extension thus gives an extension of this partially specified $M_{46}$. Number its columns $0,\ldots,6$. By \eqref{eq:local-branch} the numbers of extensions by $h=0,\ldots,5$ whole columns are $1,25,84,62,16,10$. The ten five-column extensions are
+\[
+ \begin{array}{ccccc@{\qquad}l}
+ 1213&4191&1312&5171&12z3&z\in\{1,4,6,8\},\\
+ x213&7191&1312&5141&12z3&x\in\{1,4\},\ z\in\{1,6,8\}.
+ \end{array}
+\]
+For $v=(0,12)$ let $d_i=\min_{c(u)=i}d(u,v)$ over assigned sites. Taking the coordinatewise maximum over these ten words gives
+\[
+ (d_i)_{i=1}^9\ \le\ (1,2,2,4,2,6,4,8,6)\ \le\ (\rho_i)_{i=1}^9 .
+\]
+Thus $B(D,v)=\varnothing$. In either orientation the middle eight columns have at least six further columns beyond the match. The required extension is impossible.
+
+For sharpness, take columns $0,\ldots,18$. Use $2131,3121$ alternately in the even columns, starting with $2131$. In odd columns $2j+1$ use $1u_j1v_j$ with
+\[
+ (u_jv_j)_{j=0}^{8}=(58,74,95,46,57,84,65,49,57).
+\]
+The minimum distances within classes $1,\ldots,9$ are $(2,4,4,6,6,8,8,12,12)$. The nines lie in columns $5$ and $15$, leaving columns $6,\ldots,13$ free of nine with margins six and five. Reversal exchanges the margins.
+\end{proof}
+
+\begin{theorem}[Positions of label nine]\label{thm:nine-spacing}
+In every nine-coloring of $C_4\prodg\mathbb Z$ there are $t\in\{0,\ldots,7\}$ and $r\in\mathbb Z_4$ such that
+\begin{equation}
+ c^{-1}(9)=\{(r+2n,\ t+8n):n\in\mathbb Z\}.\label{eq:nine-positions}
+\end{equation}
+In particular, $\mathcal A_9(G_q)\ne\varnothing$ implies $16\mid q$ for $q\ge10$.
+\end{theorem}
+\begin{proof}
+Let $I_j$ indicate the presence of nine in column $j$. Lemma~\ref{lem:twenty} gives $\sum_{h=0}^7 I_{j+h}=1$ for every $j$. Subtracting the equation at $j+1$ gives $I_{j+8}=I_j$. If $r_n$ is the row of the nine in column $t+8n$, then
+\[
+ 9<8+\delta_4(r_n,r_{n+1})\le 10
+ \quad\Longrightarrow\quad r_{n+1}=r_n+2\pmod4.
+\]
+This proves \eqref{eq:nine-positions}. On the cylinder let $\pi_q(r,j)=(r,j\bmod q)$. Then
+\begin{equation}
+ d_q(\pi_q u,\pi_q v)=\min_{a\in\mathbb Z} d\bigl(u,v+(0,aq)\bigr).
+ \label{eq:lift}
+\end{equation}
+Different lifts of one vertex are at least $q$ apart. For $q>k$, this proves that $k$-colorings of $G_q$ correspond to $q$-periodic cylinder colorings with a fixed origin. When $k=9$ and $q\ge10$, translation by $q$ preserves \eqref{eq:nine-positions}. Hence $q=8m$ and $2m\equiv0\pmod4$, so $16\mid q$.
+\end{proof}

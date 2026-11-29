@@ -1,0 +1,21 @@
+\begin{lemma}[Four consecutive vacancy pairs]\label{lem:four-pairs}
+In any nine-color extension of $F$, every four consecutive vacancy pairs contain a nine.
+\end{lemma}
+\begin{proof}
+Work on the lift. At pair-index gap $h$ the distance between slots $e,f\in\{0,1\}$ is $2h+2\mathbf1_{\{e\ne f\}}$. The three groups $\{4,5\},\{6,7\},\{8,9\}$ therefore have minimum index gaps $2,3,4$, respectively. At the minimum gap the two slots must be opposite.
+
+Suppose four pairs omit nine. The labels $4,5$ occur at most twice each and $8$ at most once. One of $6,7$ must repeat to fill eight slots. It occupies opposite slots of the two end pairs. If both repeat, the two disjoint middle pairs have only $4,5,8$ available. Thus exactly one repeats. Both $4$ and $5$ occur twice, and the four middle entries are $4,5,8$ and the other label from $\{6,7\}$. Each end pair contains one low label from $\{4,5\}$. Each middle pair also contains one since a middle pair containing both would conflict with its adjacent end. Repetitions of the low labels span two pairs and switch slots.
+
+Reverse the word, if needed, to put $8$ in the third pair. Interchange slots and exchange the names within $\{4,5\}$ and within $\{6,7\}$ to write the word as $W=46\,|\,57\,|\,84\,|\,65$. These exchanges preserve the gap rules. Applying the same distance formula gives the slot lists for the next pair.
+\[
+ \begin{array}{c|cc}
+ \text{suffix following }W & \text{first slot} & \text{second slot}\\ \hline
+ \varnothing &\{4,7,9\}&\{9\}\\
+ 49 &\{5,7\}&\{7\}\\
+ 79 &\{4,5\}&\{4\}\\
+ 49\,|\,57 &\varnothing&\{4,6,8\}\\
+ 79\,|\,54 &\varnothing&\{6,8\}
+ \end{array}
+\]
+The entries in a pair are distinct, so these are all branches. None admits three further pairs. This contradicts extendability on the lifted cylinder.
+\end{proof}

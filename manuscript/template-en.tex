@@ -26,6 +26,7 @@ Define the number of nine-color completions and the minimum multiplicity of ten 
  \qquad(q\ge16).
  \end{aligned}
 \]
+\input{pairs-local-en.tex}
 \begin{samepage}
 \begin{theorem}\label{thm:defect}
 For these circumferences the number of nine-color completions is
@@ -112,3 +113,10 @@ The recurrence gives $R_{t+8}=R_t$ for $t\ge7$. Since $4\mid q$ and $q\ge16$, th
 \]
 When $16\mid q$, \eqref{eq:template-count} gives $D(q)=0$. Otherwise \eqref{eq:template-count} excludes zero tens, \eqref{eq:one-ten} excludes one, and Table~\ref{tab:pairs} attains two. Thus $D(q)=2$.
 \end{proof}
+
+\smallskip\noindent\textbf{Passing from the fixed layout to an arbitrary period.}\enspace
+Let $q\ge10$ and suppose $G_q$ has a nine-coloring. Lift it to the cylinder by \eqref{eq:lift} and repeat it on $G_{16q}$. At this circumference the positive counts \eqref{eq:nine-count} and \eqref{eq:template-count} give
+\[
+ |\mathcal A_9(G_{16q})|=8N_F(16q).
+\]
+The eight translates of $F$ have disjoint completions, so one of them occurs in the repeated coloring. Only counts at multiples of sixteen enter this argument. Return to the cylinder. Every eight consecutive columns contain four consecutive vacancy pairs. By Lemma~\ref{lem:four-pairs} these contain a nine, and their diameter bound $7+2=9$ permits at most one. Formula~\eqref{eq:nine-positions} and $16\mid q$ now follow by the two distance and periodicity steps in Theorem~\ref{thm:nine-spacing}. This gives a second proof of the divisibility implication once the positive counts are known.

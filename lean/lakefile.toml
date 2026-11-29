@@ -1,0 +1,13 @@
+name = "fourrow"
+version = "1.1.0"
+defaultTargets = ["Paper"]
+
+[[lean_lib]]
+name = "FourRow"
+
+[[lean_lib]]
+name = "Recheck"
+
+[[lean_lib]]
+name = "Paper"
+precompileModules = true

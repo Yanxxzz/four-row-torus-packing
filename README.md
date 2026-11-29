@@ -1,6 +1,6 @@
 # Packing chromatic numbers of four-row toroidal grids
 
-**Wang Jia Hao** · [Paper (PDF)](pdf/paper-en.pdf) · [中文论文](pdf/paper-zh.pdf) · [中文说明](README.zh-CN.md) · [Versioned downloads](https://github.com/Yanxxzz/four-row-torus-packing/releases/tag/v1.0.0)
+**Wang Jia Hao** · [Paper (PDF)](pdf/paper-en.pdf) · [中文论文](pdf/paper-zh.pdf) · [Lean proofs](lean/) · [中文说明](README.zh-CN.md) · [Versioned downloads](https://github.com/Yanxxzz/four-row-torus-packing/releases/tag/v1.1.0)
 
 How large a label is necessary on a four-row grid when opposite sides are joined and two vertices labeled $i$ must be more than $i$ steps apart? This repository gives the exact answer for every width $q\ge3$, together with optimal colorings and programs for the computer-assisted parts of the proof.
 
@@ -21,6 +21,16 @@ The least eventual period is 16. Across all widths the maximum is 14, attained o
 ![A four-row, eleven-column toroidal coloring. The unique cell with label 14 is in row 2, column 9, using zero-based coordinates.](figures/width-11.png)
 
 **An optimal coloring at width 11.** Opposite sides are joined. The displayed labels attain 14. With at most 13 labels, the two surviving first-color layouts can cover at most 43 of the 44 vertices (Section 3.2).
+
+## Check the formal proofs
+
+The Lean 4.19.0 project proves the classification for every width, the least eventual period and its first width, the twenty-column lemma, both nine-coloring counts, and the minimum number of tens in a fixed template. The finite checks are part of the build. In a checkout with the pinned Lean toolchain, run the following commands. [Theorems and proof methods](lean/README.md) · [Theorem audit output](lean/audit.txt)
+
+~~~sh
+cd lean
+lake build
+lake env lean Audit.lean
+~~~
 
 ## Reproduce a result
 
@@ -53,4 +63,4 @@ g++ -O3 -std=c++17 verification/nine_windows.cpp -o nine_windows
 
 The English and Chinese manuscripts share the tables, bibliography and phase diagram. From `manuscript/`, compile `paper-en.tex` with pdfLaTeX or `paper-zh.tex` with XeLaTeX. Run the engine at least twice to resolve cross-references. [LaTeX sources](manuscript/)
 
-Wang Jia Hao. *Packing chromatic numbers of four-row toroidal grids*. Preprint and computational supplement, 2026. [Version 1.0.0](https://github.com/Yanxxzz/four-row-torus-packing/releases/tag/v1.0.0) · [Citation metadata](CITATION.cff)
+Wang Jia Hao. *Packing chromatic numbers of four-row toroidal grids*. Preprint and computational supplement, 2026. [Version 1.1.0](https://github.com/Yanxxzz/four-row-torus-packing/releases/tag/v1.1.0) · [Citation metadata](CITATION.cff)
