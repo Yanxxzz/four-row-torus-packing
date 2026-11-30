@@ -1,0 +1,33 @@
+Vacancy shape a7da5: 12 sites, capacities 3 2 2 1 1 1 1
+Vacancy shape 5a5fa: 12 sites, capacities 3 2 2 1 1 1 1
+Vacancy shape ad7da5: 15 sites, capacities 4 3 2 2 1 1 1
+Vacancy shape d7d7: 12 sites, capacities 3 2 2 1 1 1 1
+Vacancy shape 7da5a7d7: 21 sites, capacities 5 4 3 2 2 2 2
+Vacancy shape eb5a5beb: 21 sites, capacities 5 4 3 2 2 2 2
+Length 1: 0 1 5
+Length 2: 14 50 52 5a
+Length 3: 14a 50a 528 5a0 5a1 5a5
+Length 4: 14a5 50a5 5285 5a05 5a14 5a50 5a52 5a5a
+Length 5: 14a50 14a52 14a5a 5a050 5a052 5a05a 5a141 5a528 5a5a0 5a5a1 5a5a5
+Length 6: 14a528 14a5a0 14a5a1 14a5a4 14a5a5 5a050a 5a0528 5a5282 5a5a14 5a5a50 5a5a52 5a5a5a
+Length 7: 14a5282 14a5a14 14a5a41 14a5a50 14a5a52 14a5a5a 5a050a1 5a050a5 5a05282 5a5a141 5a5a528 5a5a5a0 5a5a5a1 5a5a5a5
+Length 8: 14a5a141 14a5a414 14a5a528 14a5a5a5 5a5a5282 5a5a5a14 5a5a5a5a
+First-color prefixes: 3 4 6 8 11 12 14 7
+First-color representatives: 141a5a14 141a5a41 141a5a5a 14a5a528 14a5a5a5 5a5a5a5a
+Mask 141a5a5a: weight 21 > capacity 20
+Mask 14a5a528: weight 28 > capacity 27
+Mask 14a5a5a5 with 4 in row 1 of column 0: weight 24 > capacity 23
+Mask 14a5a5a5 without 4 in row 1 of column 0: weight 50 > capacity 49
+Minimum gap 6 gives 5 support orbits
+Minimum gap 4 gives 9 support orbits
+Minimum gap 2 gives 9 support orbits
+Schedule 1: 4 row-slot orientations
+Schedule 2: 4 row-slot orientations
+Schedule 3, cycle 2-4-6-2: 1+1+1 = 1 modulo 2
+Schedule 4, cycle 2-4-6-2: 1+1+1 = 1 modulo 2
+Schedule 5, cycle 0-2-4-0: 1+1+1 = 1 modulo 2
+Schedule 6, cycle 2-4-6-2: 1+1+1 = 1 modulo 2
+Schedule 7, cycle 0-2-4-0: 1+1+1 = 1 modulo 2
+Schedule 8, cycle 2-4-6-2: 1+1+1 = 1 modulo 2
+Schedule 9, cycle 1-3-5-1: 1+1+1 = 1 modulo 2
+Seven parity contradictions. Both surviving schedules force a motif before recoloring.

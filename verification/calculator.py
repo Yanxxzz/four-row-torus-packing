@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import blocks
+import certificate_11
 import strip_upper
 
 
@@ -12,6 +13,8 @@ HERE = Path(__file__).resolve().parent
 
 def completion(q, k):
     """Complete finite backtracking using only the defining distance constraints."""
+    if k < 1:
+        return None
     cells = 4 * q
     forbidden = []
     for color in range(1, k + 1):
@@ -38,7 +41,10 @@ def completion(q, k):
     # A coloring can always be chosen with 1 at (0,0) by recoloring a
     # vertex if 1 is absent and translating the resulting coloring.
     initial = [(1 << k) - 1] * cells
-    stack = [(place(initial, 0, 1), 1)]
+    first = place(initial, 0, 1)
+    if first is None:
+        return None
+    stack = [(first, 1)]
     while stack:
         domains, assigned = stack.pop()
         if assigned.bit_count() == cells:
@@ -83,22 +89,38 @@ def bounds(q):
     return lower, upper, grid
 
 
+def solve(q, upper, rows):
+    """Check a witness, then exclude the palette immediately below the best witness."""
+    blocks.check_torus(rows, upper)
+    while upper > 1:
+        palette = upper - 1
+        if q == 11 and palette == 13:
+            print("Checking the width-11 capacity certificate for colors 1..13", flush=True)
+            certificate_11.main()
+            candidate = None
+        else:
+            print(f"Searching palette 1..{palette} by complete backtracking", flush=True)
+            candidate = completion(q, palette)
+        if candidate is None:
+            print(f"Excluded palette 1..{palette}")
+            break
+        blocks.check_torus(candidate, palette)
+        rows = candidate
+        upper = max(map(max, rows))
+    return upper, rows
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("q", type=int)
     parser.add_argument("--show", action="store_true", help="print an upper-bound witness")
-    parser.add_argument("--solve", action="store_true", help="exhaust smaller palettes; may be slow")
+    parser.add_argument("--solve", action="store_true",
+                        help="verify a witness and exclude the next smaller palette; exhaustive search may be slow")
     args = parser.parse_args()
     lo, hi, build = bounds(args.q)
     witness = None
     if args.solve:
-        for palette in range(lo, hi):
-            print(f"Searching palette 1..{palette}", flush=True)
-            witness = completion(args.q, palette)
-            if witness is not None:
-                blocks.check_torus(witness, palette)
-                hi = palette
-                break
+        hi, witness = solve(args.q, hi, build())
         lo = hi
     print(f"q={args.q}: exact {hi}" if lo == hi else f"q={args.q}: {lo} <= optimum <= {hi}")
     if args.show:

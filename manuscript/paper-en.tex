@@ -3,6 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{fourrow}
+\input{core-tables.tex}
 \newcommand{\runningtitle}{Packing chromatic numbers of four-row tori}
 \newcommand{\runningauthor}{Wang Jia Hao}
 \renewcommand{\baselinestretch}{1.06}
@@ -12,7 +13,7 @@
 \begin{document}
 \PaperTitle{Packing chromatic numbers of\\four-row toroidal grids}{Wang Jia Hao}{November 30, 2026}
 \begin{papersummary}{Abstract}
-Let $C_q$ denote the cycle of length $q$ and $\square$ the Cartesian product of graphs. We determine the packing chromatic number $f(q)=\pc(C_4\prodg C_q)$ for every $q\ge3$. Starting at $q=31$, the value is eleven for odd $q$, nine for multiples of sixteen and ten for all other even $q$. The maximum is fourteen, attained only at $q=11$. A twenty-column window forces successive nines on the infinite cylinder to lie eight columns apart in opposite rows. This forces every cylinder period to be a multiple of sixteen. Closed walks in a finite directed graph count the periodic nine-colorings. Windows of at most twelve columns exclude ten-colorings at odd circumferences $q\ge11$.
+Let $C_q$ denote the cycle of length $q$ and $\square$ the Cartesian product of graphs. We determine the packing chromatic number $f(q)=\pc(C_4\prodg C_q)$ for every $q\ge3$. Starting at $q=31$, the value is eleven for odd $q$, nine for multiples of sixteen and ten for all other even $q$. The maximum is fourteen, attained only at $q=11$. A twenty-column window forces successive nines on the infinite cylinder to lie eight columns apart in opposite rows. This forces every cylinder period to be a multiple of sixteen. Nine colors suffice precisely at widths $3,4,8$ and the multiples of sixteen. We count the labeled colorings at every width. Windows of at most twelve columns exclude ten-colorings at odd circumferences $q\ge11$.
 \par\small\textbf{Keywords}\enspace Packing coloring, Cartesian product, toroidal grid, transfer matrix.
 \quad\textbf{MSC 2020}\enspace 05C15, 05C12.
 \end{papersummary}
@@ -25,11 +26,12 @@ Let $C_q$ denote the cycle of length $q$ and $\square$ the Cartesian product of 
 \input{closing-en.tex}
 \appendix
 \input{template-en.tex}
+\input{cores-en.tex}
 \begin{samepage}
 \section*{Computational material and authorship}
-The Lean~4.19.0 supplement proves Theorems~\ref{thm:classification}, \ref{thm:nine-spacing}, \ref{thm:nine}, \ref{thm:odd} and~\ref{thm:defect} from the graph-walk definition of packing coloring. For the counting argument it fixes a nine at the origin and classifies the resulting sixteen-column blocks. For the ten-color obstruction it verifies integer weights on the vacant vertices. The file \texttt{Paper.lean} imports the proofs. The finite checks using \texttt{native\_decide} rely on the native compiler through \texttt{Lean.ofReduceBool}. The file \texttt{Audit.lean} lists the axioms used by each result.
+The Lean~4.19.0 supplement proves Theorems~\ref{thm:classification}, \ref{thm:nine-spacing}, \ref{thm:nine}, \ref{thm:odd} and~\ref{thm:defect} from the graph-walk definition of packing coloring. It also proves the infinite-cylinder checkerboard and ranks the colorings at the three exceptional small widths. For the periodic counting argument it fixes a nine at the origin and classifies the resulting sixteen-column blocks. For the ten-color obstruction it verifies integer weights on the vacant vertices. The file \texttt{Paper.lean} imports the proofs. The finite checks using \texttt{native\_decide} rely on the native compiler through \texttt{Lean.ofReduceBool}. The file \texttt{Audit.lean} lists the axioms used by each result.
 
-Two independent programs, \texttt{local\_window.cpp} and \texttt{local\_window\_sat.py}, count the 448 eight-colorings on eight columns and exclude a nine-free middle eight on twenty columns. The construction matrices, nine-column graph and odd-width certificates are archived in the \href{https://github.com/Yanxxzz/four-row-torus-packing/releases/tag/v1.1.0}{companion repository, release v1.1.0}.
+Two independent programs, \texttt{local\_window.cpp} and \texttt{local\_window\_sat.py}, count the 448 eight-colorings on eight columns and exclude a nine-free middle eight on twenty columns. The construction matrices, nine-column graph and odd-width certificates are archived in the \href{https://github.com/Yanxxzz/four-row-torus-packing/releases/tag/v1.2.0}{companion repository, release v1.2.0}.
 
 OpenAI ChatGPT assisted with the derivations, programming and computational verification. Wang Jia Hao contributed to the research and is responsible for reviewing the full manuscript.
 \par\end{samepage}

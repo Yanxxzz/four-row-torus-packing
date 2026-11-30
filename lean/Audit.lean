@@ -44,6 +44,14 @@ import Paper
 #print axioms FourRow.Paper.seam
 #print axioms FourRow.Paper.all_upper
 #print axioms FourRow.Paper.full_classification
+#print axioms FourRow.Paper.admits_nine_all_widths
+#print axioms FourRow.Paper.sharp_nine_cutoff
+#print axioms FourRow.Paper.cylinder_checkerboard
+#print axioms FourRow.Paper.SmallCount.cardinality
+#print axioms FourRow.Paper.SmallCount.singleton_total
+#print axioms FourRow.Paper.small_nine_counts
+#print axioms FourRow.Paper.StripMotif.eight_column_motif
+#print axioms FourRow.Paper.labeled_nine_all_widths
 #print axioms FourRow.Paper.eventual_exact
 #print axioms FourRow.Paper.period_and_onset
 #print axioms FourRow.Paper.fourteen_maximum

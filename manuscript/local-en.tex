@@ -8,17 +8,14 @@ Number the rows $0,1,2,3$ cyclically. A word is a sequence of columns read from 
 In every packing nine-coloring of $C_4\prodg P_{20}$, exactly one vertex in columns $6,\ldots,13$ has label nine. Six columns of margin on each side suffice. Margins of six and five can fail.
 \end{lemma}
 \begin{proof}
-Two vertices in eight consecutive columns are at distance at most $7+2=9$, so at most one can have label nine. Suppose that the middle eight columns omit nine. The following finite calculation starts with all eight-colorings of those columns.
+Two vertices in eight consecutive columns are at distance at most $7+2=9$, so at most one can have label nine. Suppose that the middle eight columns omit nine. They form an eight-color word.
 
 For an assigned set $D$, a palette $[k]$ and exclusion radii $\rho_i$, append a vertex $v$ by branching over
 \begin{equation}
  B(D,v)=\{i\in[k]:\min_{u\in D,\ c(u)=i}d(u,v)>\rho_i\},
  \qquad \min\varnothing=\infty .\label{eq:local-branch}
 \end{equation}
-At each step only pairs containing $v$ acquire a new constraint. Induction on $|D|$ therefore generates every legal completion exactly once. With $k=8$, $\rho_i=i$, fill successive columns in row order. The numbers of completed prefixes of lengths one through eight are
-\[
- (1\,764,\ 176\,880,\ 555\,920,\ 375\,552,\ 116\,448,\ 42\,464,\ 10\,064,\ 448).
-\]
+At each step only pairs containing $v$ acquire a new constraint. Induction on $|D|$ therefore generates every legal completion exactly once.
 For $a\in\{4,5\}$ and $b\in\{6,7\}$ put $\bar a=9-a$ and $\bar b=13-b$. Let a star match any entry. Define
 \begin{equation}
  M_{ab}=
@@ -29,13 +26,7 @@ For $a\in\{4,5\}$ and $b\in\{6,7\}$ put $\bar a=9-a$ and $\bar b=13-b$. Let a st
  1&2&1&3&1&2&1
  \end{pmatrix}.\label{eq:seven-motif}
 \end{equation}
-For each eight-column word take the lexicographically least image under $r\mapsto d\pm r$ ($d\in\mathbb Z_4$) and column reversal. For each representative compare columns $0,\ldots,6$ and $1,\ldots,7$ of all its images with the four matrices in \eqref{eq:seven-motif}. The calculation gives
-\[
- \#\{\text{representatives}\}=28,\qquad
- \#\{\text{representatives with no match}\}=0 .
-\]
-The supplement lists all 28 representatives and a matching pair $(a,b)$ for each.
-
+Appendix~\ref{sec:cores} derives these four motifs from the distance inequalities. After a row symmetry and possibly a column reversal, either columns $0,\ldots,6$ or columns $1,\ldots,7$ of the eight-color word contain $M_{ab}$.
 Orient a match as displayed. Rename $(a,\bar a,b,\bar b)$ as $(4,5,6,7)$, erase the two starred entries, and use the radii
 \[
  (\rho_1,\ldots,\rho_9)=(1,2,3,4,4,6,6,8,9).
@@ -80,3 +71,11 @@ This proves \eqref{eq:nine-positions}. On the cylinder let $\pi_q(r,j)=(r,j\bmod
 \end{equation}
 Different lifts of one vertex are at least $q$ apart. For $q>k$, this proves that $k$-colorings of $G_q$ correspond to $q$-periodic cylinder colorings with a fixed origin. When $k=9$ and $q\ge10$, translation by $q$ preserves \eqref{eq:nine-positions}. Hence $q=8m$ and $2m\equiv0\pmod4$, so $16\mid q$.
 \end{proof}
+
+\paragraph{The sharp starting width.}
+Table~\ref{tab:small} gives $(f(3),\ldots,f(9))=(8,7,10,11,12,9,12)$. Together with Theorem~\ref{thm:nine-spacing} and the sixteen-column construction, this yields, for every $q\ge3$,
+\begin{equation}\label{eq:sharp-nine}
+ \mathcal A_9(G_q)\ne\varnothing
+ \quad\Longleftrightarrow\quad q\in\{3,4,8\}\ \text{or}\ 16\mid q .
+\end{equation}
+Consequently $9$ is the least $N$ for which divisibility by $16$ characterizes existence at all $q\ge N$. Indeed $f(9)=12$, whereas $f(8)=9$ and $16\nmid8$.

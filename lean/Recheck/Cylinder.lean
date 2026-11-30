@@ -8,10 +8,12 @@ abbrev CylinderVertex := Int × Fin 4
 def cylinderEdge (u v : CylinderVertex) : Prop :=
   ((u.1 + 1 = v.1 ∨ v.1 + 1 = u.1) ∧ u.2 = v.2) ∨ (u.1 = v.1 ∧ cycleEdge u.2 v.2)
 
-private def embed (a : Int) (v : Vertex 20) : CylinderVertex := (a + v.1.val, v.2)
+private def embed {n : Nat} (a : Int) (v : Vertex n) : CylinderVertex := (a + v.1.val, v.2)
 
-private theorem window_on_cylinder (c : CylinderVertex → Nat) (hc : GraphPacking cylinderEdge c)
-    (a : Int) : Packing stripDist (fun v : Vertex 20 => c (embed a v)) := by
+/-- Restriction to any translated finite strip preserves the metric packing inequalities. -/
+theorem cylinder_strip_packing {n : Nat} (c : CylinderVertex → Nat) (hc : GraphPacking cylinderEdge c)
+    (a : Int) : Packing stripDist (fun v : Vertex n => c (a + v.1.val, v.2)) := by
+  change Packing stripDist (fun v : Vertex n => c (embed a v))
   apply (graphPacking_strip_iff _).mp
   refine ⟨fun v => hc.1 _, ?_⟩
   intro u v huv he n w
@@ -29,6 +31,10 @@ private theorem window_on_cylinder (c : CylinderVertex → Nat) (hc : GraphPacki
     · left; change a + (x.1.val : Int) + 1 = a + y.1.val; omega
     · right; change a + (y.1.val : Int) + 1 = a + x.1.val; omega
   · exact Or.inr ⟨by simp [embed, h], hr⟩
+
+private theorem window_on_cylinder (c : CylinderVertex → Nat) (hc : GraphPacking cylinderEdge c)
+    (a : Int) : Packing stripDist (fun v : Vertex 20 => c (embed a v)) :=
+  cylinder_strip_packing c hc a
 
 /-- Every eight consecutive integer columns contain exactly one vertex labeled nine. -/
 theorem cylinder_eight (c : CylinderVertex → Nat) (hc : GraphPacking cylinderEdge c) (a : Int) :

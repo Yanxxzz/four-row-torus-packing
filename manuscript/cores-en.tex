@@ -1,0 +1,72 @@
+\section{Forcing the seven-column motif}\label{sec:cores}
+Let $c$ be any eight-coloring of $C_4\prodg P_8$. We prove that a row symmetry and possibly a reversal of columns place one of the four matrices $M_{ab}$ of \eqref{eq:seven-motif} in $c$.
+
+\subsection{The first color}
+Enlarge $c^{-1}(1)$ to a maximal independent set $I$ by changing individual labels to one. All other classes shrink, so the resulting coloring is legal. Write $I_j$ for its mask in column $j$. A hexadecimal digit represents the row set with mask $\sum_{r\in I_j}2^r$. Thus $\mathtt a=\{1,3\}$ and $\mathtt f=\{0,1,2,3\}$. Outside the strip put $I_{-1}=I_8=\varnothing$. Independence and maximality give
+\begin{equation}\label{eq:core-mask}
+ I_j\in\{0,1,2,4,8,5,\mathtt a\},\quad I_j\cap I_{j+1}=\varnothing,\quad
+ I_{j-1}\cup I_j\cup(I_j+1)\cup(I_j-1)\cup I_{j+1}=\mathbb Z_4 .
+\end{equation}
+For weights $w\ge0$ supported on vacant sites, let $\alpha_i(w)$ be the greatest weight of a set whose mutual distances exceed $i$. Necessarily
+\begin{equation}\label{eq:core-cut}
+ \sum_v w(v)\le\sum_{i=2}^8\alpha_i(w).
+\end{equation}
+The following recurrence evaluates every entry below. Order the selected sites by column. For $v=(r,j)$ put $F_i(v,b)$ equal to the greatest weight ending at $v$, where $b=1$ means that the preceding gap was one. Start a sequence at $v$ with $F_i(v,0)=w(v)$. For $u=(s,k)$ and $h=j-k>0$, take the maximum over the updates
+\[
+ F_i(v,\mathbf1_{h=1})\ \gets\
+ \max\{F_i(v,\mathbf1_{h=1}),\,F_i(u,b)+w(v)\},
+ \qquad h+\delta_4(r,s)>i,\quad (i,h,b)\ne(2,1,1).
+\]
+An unavailable state has value $-\infty$ and the empty set has weight zero. For $i\ge3$ successive gaps are at least $i-1$ and $2(i-1)>i$. For $i=2$, two consecutive unit gaps force the same row at distance two. These are all constraints from earlier sites. Thus $\alpha_i$ is the maximum over the final states and zero.
+
+With unit weights on all 32 sites the seven maxima are $(6,4,3,2,2,2,2)$, so $32-|I|\le21$. Reverse columns if necessary so the first four contain at least six ones. For each mask word $S$ in the table, unit weights on $S$ give $|S|>\sum_{i=2}^8\alpha_i$. Thus \eqref{eq:core-cut} excludes every translate, reflection and rotation of $S$ from the vacancies.
+\[
+ \stripshapes .
+\]
+For example, in $\mathtt{d7d7}$ each of labels $5,\ldots,8$ occurs at most once by diameter. Label 2 cannot occupy three consecutive columns, label 3 requires a gap of two, and label 4 requires a gap of three. Their respective maxima are at most $3,2,2$, giving only eleven places for twelve sites.
+
+Append one of the seven digits in \eqref{eq:core-mask}, test the preceding column for domination, and delete a prefix if its vacancies contain one of the first four shapes above. If it has length $h$, require
+\[
+ \sum_{j<\min(h,t)}|I_j|+2\max(0,t-h)\ge b_t,\qquad (t,b_t)=(4,6),(8,11).
+\]
+Retain the least image under row symmetries at each step and test domination of the last column at $h=8$. The prefix counts are $3,4,6,8,11,12,14,7$. At $h=4$ the words are
+\[
+ \mathtt{14a5},\ \mathtt{50a5},\ \mathtt{5285},\ \mathtt{5a05},\
+ \mathtt{5a14},\ \mathtt{5a50},\ \mathtt{5a52},\ \mathtt{5a5a}.
+\]
+The first has suffixes $\mathtt{a141},\mathtt{a414},\mathtt{a528},\mathtt{a5a5}$ and the last has $\mathtt{5282},\mathtt{5a14},\mathtt{5a5a}$. The other six have none. Identifying reversals leaves six words. The last two shapes exclude $\mathtt{141a5a41}$ and $\mathtt{141a5a14}$, respectively. Three more words violate \eqref{eq:core-cut} by one unit in each case.
+{\small\[
+ \stripweights .
+\]}
+Each four-digit string gives the weights in one column, in row order. For the last mask split on $c(1,0)=4$ in the recolored strip. In the $+$ case count the weight at $(1,0)$ once for label 4 and remove all sites within distance four of it from the remaining choices for 4. Remove $(1,0)$ from the choices for the other labels. In the $-$ case remove only the choice of 4 at $(1,0)$. The sole remaining mask is $\mathtt{5a5a5a5a}$ up to symmetry.
+
+\subsection{The two vacant rows in each column}
+All vacancies have the same bipartite parity, so two vacancies are at even distance. For label $i$ put $g_i=2\lfloor i/2\rfloor$. Its column support $S_i$ has gaps at least $g_i$. A gap of $g_i$ forces opposite rows. At a larger gap either row is possible. Write $D_j$ for the pair of labels in column $j$.
+
+To list the supports, first place $S_8$, then the pairs $(S_6,S_7),(S_4,S_5),(S_2,S_3)$. At each stage a column contains at most two selected labels. For the respective pairs every interval of length $4,2,1$ must already contain at least two selected labels, since the lower labels can occupy at most $6,2,0$ of its $8,4,2$ vacancies. For gap $g$, the choices for a support of size $m$ are precisely
+\[
+ \{u_1,u_2+g-1,\ldots,u_m+(m-1)(g-1)\},\qquad
+ 0\le u_1<\cdots<u_m\le7-(m-1)(g-1).
+\]
+Include the empty support. Exchange labels within equal-gap pairs and identify column reversals. The numbers of partial arrangements after the three pairs are $5,9,9$. The five triples $(S_6,S_7,S_8)$, writing $06$ for $\{0,6\}$, are
+\[
+ (06,2,4),\ (06,3,4),\ (06,4,2),\ (06,4,3),\ (07,3,4).
+\]
+The final arrangements are displayed below.
+\[
+ \stripschedules
+\]
+Writing $D_j$ in increasing order, let $p_j(i)\in\{0,1\}$ be the position of $i$ in the pair. Number the two vacant rows in increasing order, and let $x_j$ be the row slot of the smaller label. A repeated label at its minimum gap gives
+\[
+ x_j+x_k\equiv 1+p_j(i)+p_k(i)\pmod2,\qquad k-j=g_i .
+\]
+On every listed cycle $\Gamma$ the right sides sum to one, whereas the left sides sum to zero. For example, in the third row the repetitions on $2,4,6,2$ have labels $2,2,5$. In each surviving arrangement the even columns form a chain. The edges $1$--$5$, $3$--$7$ and $1$--$7$ connect the odd columns. In each parity the first slot determines all others. The two independent slot swaps are row symmetries, $r\mapsto-r$ and $r\mapsto2-r$.
+
+Let $M^+_{ab}$ denote $M_{ab}$ with its two stars filled by ones and let $L=1213$. Reading the two rows and restoring the names within each color pair gives the words $LM^+_{ab}$ and $M^+_{ab}L$ up to row symmetry and column reversal. Exchanging labels 2 and 3 is a row reflection in these words. Finally, a site restored to a label $i>1$ from the original coloring must be more than $i$ steps from every unchanged occurrence of $i$. Applying this test to the sixteen ones gives, in coordinates $(j,r)$ for this display alone,
+\[
+ \begin{array}{c|c}
+ LM^+_{ab}&(0,2),(7,1)\\
+ M^+_{ab}L&(0,1),(7,0)
+ \end{array}
+\]
+as the only sites that can change for any $a,b$. In either word the first site or the last lies outside the motif and the other is starred. Thus every original eight-coloring contains $M_{ab}$.

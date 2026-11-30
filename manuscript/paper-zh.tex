@@ -6,6 +6,7 @@
   {\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]\setCJKmonofont{SimSun}}
   {\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]\setCJKmonofont{FandolSong-Regular.otf}}
 \usepackage{fourrow}
+\input{core-tables.tex}
 \renewcommand{\baselinestretch}{1.15}
 \setlength{\parindent}{2em}
 \renewcommand{\tablename}{表}
@@ -23,7 +24,7 @@
 \begin{document}
 \PaperTitle{四行环面网格的填充色数}{王嘉昊}{2026 年 11 月 30 日}
 \begin{papersummary}{摘要}
-设 $C_q$ 为 $q$ 阶简单圈，$\square$ 表示图的笛卡尔积。本文确定所有 $q\ge3$ 对应的填充色数 $f(q)=\pc(C_4\prodg C_q)$。从 $31$ 列起，$q$ 为奇数时恰需十一色，$16\mid q$ 时恰需九色，其余偶数列恰需十色。全族的最大值为 $14$，仅在 $q=11$ 取得。对二十列窗口的分析表明，无限圆柱上相邻两个 $9$ 的列号恰差八，且分处相对的两行，因此其九色填法的任一周期均为十六的倍数。有限有向图的闭游走给出九色周期填法的个数。对奇数周长 $q\ge11$，至多十二列的窗口即可排除十色填法。
+设 $C_q$ 为 $q$ 阶简单圈，$\square$ 表示图的笛卡尔积。本文确定所有 $q\ge3$ 对应的填充色数 $f(q)=\pc(C_4\prodg C_q)$。从 $31$ 列起，$q$ 为奇数时恰需十一色，$16\mid q$ 时恰需九色，其余偶数列恰需十色。全族的最大值为 $14$，仅在 $q=11$ 取得。对二十列窗口的分析表明，无限圆柱上相邻两个 $9$ 的列号恰差八，且分处相对的两行，因此其九色填法的任一周期均为十六的倍数。九色填法仅在 $3,4,8$ 列与十六的倍数列存在，并可确定每个列数的带标号填法数。对奇数周长 $q\ge11$，至多十二列的窗口即可排除十色填法。
 \par\small\textbf{关键词}\enspace 填充染色，图的笛卡尔积，环面网格，转移矩阵
 \qquad\textbf{MSC 2020}\enspace 05C15，05C12
 \end{papersummary}
@@ -36,11 +37,13 @@
 \input{closing-zh.tex}
 \appendix
 \input{template-zh.tex}
+\input{cores-zh.tex}
+\clearpage
 \begin{samepage}
 \section*{计算材料与作者说明}
-随文的 Lean~4.19.0 项目从图上的游走定义出发，证明定理~\ref{thm:classification}、\ref{thm:nine-spacing}、\ref{thm:nine}、\ref{thm:odd} 和~\ref{thm:defect}。计数证明将一个 $9$ 固定在原点，列出可以出现的全部十六列块。十色下界通过空位的整数权重排除局部填法。\texttt{Paper.lean} 汇集这些证明。有限检验中使用的 \texttt{native\_decide} 通过 \texttt{Lean.ofReduceBool} 调用原生编译器。\texttt{Audit.lean} 列出各结论的公理依赖。
+随文的 Lean~4.19.0 项目从图上的游走定义出发，证明定理~\ref{thm:classification}、\ref{thm:nine-spacing}、\ref{thm:nine}、\ref{thm:odd} 和~\ref{thm:defect}。另证无限圆柱的首色棋盘格，以及三个小周长填法与有限整数区间的双射。周期计数证明将一个 $9$ 固定在原点，列出可以出现的全部十六列块。十色下界通过空位的整数权重排除局部填法。\texttt{Paper.lean} 汇集这些证明。有限检验中使用的 \texttt{native\_decide} 通过 \texttt{Lean.ofReduceBool} 调用原生编译器。\texttt{Audit.lean} 列出各结论的公理依赖。
 
-独立程序 \texttt{local\_window.cpp} 与 \texttt{local\_window\_sat.py} 均检出八列的 $448$ 种八色填法，并排除二十列窗口中的反例。构造矩阵、九列转移图及奇数周长证书见\href{https://github.com/Yanxxzz/four-row-torus-packing/releases/tag/v1.1.0}{配套仓库 v1.1.0}。
+独立程序 \texttt{local\_window.cpp} 与 \texttt{local\_window\_sat.py} 均检出八列的 $448$ 种八色填法，并排除二十列窗口中的反例。构造矩阵、九列转移图及奇数周长证书见\href{https://github.com/Yanxxzz/four-row-torus-packing/releases/tag/v1.2.0}{配套仓库 v1.2.0}。
 
 OpenAI ChatGPT 参与了推导、编程和计算核验。本文作者王嘉昊参与研究并负责全文复核。
 \par\end{samepage}

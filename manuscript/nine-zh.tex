@@ -2,18 +2,30 @@
 \input{local-zh.tex}
 \subsection{带标号填法的计数}
 \begin{theorem}\label{thm:nine}
-行、列和颜色均带标号。对 $q\ge10$，
+固定行号、列号和颜色标号，允许 $[9]$ 中的颜色缺席。对每个 $q\ge3$，
 \[
  |\mathcal A_9(G_q)|=
  \begin{cases}
-  8(64+16\cdot4^s),&q=16s,\\
-  0,&16\nmid q .
+  2\,721\,600,&q=3,\\
+  2\,911\,680,&q=4,\\
+  2\,304,&q=8,\\
+  8(64+16\cdot4^s),&q=16s,\quad s\ge1,\\
+  0,&\text{其余情形}.
  \end{cases}
 \]
+在双向无限圆柱上，每个九色填法都存在 $\epsilon\in\{0,1\}$ 使
+\begin{equation}\label{eq:cyl-checker}
+ c(r,j)=1 \quad\Longleftrightarrow\quad r+j\equiv\epsilon\pmod2 .
+\end{equation}
 当 $q=16s$ 时，每个九色填法的前三色均为附录~\ref{sec:template} 中模板 $F$ 的一个对称像。
 \end{theorem}
 \begin{proof}
-当 $16\nmid q$ 时，定理~\ref{thm:nine-spacing} 已给出计数为零。为求 $q=16s$ 时的填法数，令 $W_h$ 为 $h$ 个连续列的合法九色词集。在式~\eqref{eq:local-branch} 中取 $k=9$、$\rho_i=i$，得到
+由式~\eqref{eq:sharp-nine} 可得全部零项。对 $q=3,4,8$，令 $D=2+\lfloor q/2\rfloor$ 为直径。对 $U\subseteq V_q$，记 $\mathcal I_i(U)$ 为 $U$ 中两两距离大于 $i$ 的所有子集，其中包括空集。设 $F_i(U)$ 为用 $i,\ldots,9$ 填满 $U$ 的方案数，则
+\[
+ F_i(U)=\sum_{S\in\mathcal I_i(U)}F_{i+1}(U\setminus S)\quad(i<D),\qquad
+ F_D(U)=(10-D)_{|U|}.
+\]
+其中 $b\le a$ 时 $(a)_b=a!/(a-b)!$，$b>a$ 时取零。递推逐次选出完整的第 $i$ 色类。边界处每个剩余颜色至多出现一次，故只须计数单射。计算 $F_1(V_q)$ 得上式前三项。为计数 $q\ge10$ 时的周期填法并确定无限圆柱上首色的位置，令 $W_h$ 为 $h$ 个连续列的合法九色词集。在式~\eqref{eq:local-branch} 中取 $k=9$、$\rho_i=i$，得到
 \[
 \begin{aligned}
  (|W_h|)_{h=1}^{5}&=(3\,136,\ 855\,120,\ 10\,202\,520,\ 16\,799\,040,\ 12\,301\,920),\\
@@ -38,7 +50,7 @@
   &1\,440,\ 1\,248,\ 1\,120,\ 992,\ 800,\ 800).
  \end{aligned}
 \]
-直接检验得 $\min_{v\in H_5,\,1\le j\le9}|\{r:v_j(r)=1\}|=2$。每列至多有两个 $1$，且相邻列的首色行集不交。故每个双向无限填法的首色类恰是一侧棋盘格。
+直接检验得 $\min_{v\in H_5,\,1\le j\le9}|\{r:v_j(r)=1\}|=2$。每列至多有两个 $1$，且相邻列的首色行集不交。于是沿全部整数列，首色行集在 $\{0,2\}$ 与 $\{1,3\}$ 之间交替，得到式~\eqref{eq:cyl-checker}。
 
 在稳定图 $H_{10}=H_{11}$ 中，对每个含环强连通分量 $C$ 取其内部邻接矩阵 $M_C$。固定根，令 $h(v)$ 为选定的根到 $v$ 的有向路长，置
 \[
@@ -54,7 +66,7 @@
 \]
 每个带标号的周期填法恰对应一条指定起点的 $q$ 步闭游走。表中 $T_C^2=a_CT_C$ 蕴含 $T_C^s=a_C^{s-1}T_C$，其中 $a_C\in\{1,4\}$。故
 \begin{align}
- |\mathcal A_9(G_q)|&=\sum_C\tr(M_C^q)=0 &&(16\nmid q),\notag\\
+ |\mathcal A_9(G_q)|&=\sum_C\tr(M_C^q)=0 &&(q\ge10,\ 16\nmid q),\notag\\
  |\mathcal A_9(G_{16s})|&=32\cdot16+8\cdot64\cdot4^{s-1}
    =8(64+16\cdot4^s) &&(s\ge1). \label{eq:nine-count}
 \end{align}

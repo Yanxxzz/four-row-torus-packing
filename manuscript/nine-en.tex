@@ -2,18 +2,30 @@
 \input{local-en.tex}
 \subsection{Counting labeled colorings}
 \begin{theorem}\label{thm:nine}
-With rows, columns and colors labeled, for $q\ge10$ we have
+Keep the rows, columns and colors labeled. Colors in $[9]$ may be unused. For every $q\ge3$,
 \[
  |\mathcal A_9(G_q)|=
  \begin{cases}
-  8(64+16\cdot4^s),&q=16s,\\
-  0,&16\nmid q .
+  2\,721\,600,&q=3,\\
+  2\,911\,680,&q=4,\\
+  2\,304,&q=8,\\
+  8(64+16\cdot4^s),&q=16s,\quad s\ge1,\\
+  0,&\text{otherwise}.
  \end{cases}
 \]
+On the two-way infinite cylinder, each nine-coloring has a phase $\epsilon\in\{0,1\}$ such that
+\begin{equation}\label{eq:cyl-checker}
+ c(r,j)=1 \quad\Longleftrightarrow\quad r+j\equiv\epsilon\pmod2 .
+\end{equation}
 At $q=16s$ the first three classes of every nine-coloring are a symmetry image of the pattern $F$ in Appendix~\ref{sec:template}.
 \end{theorem}
 \begin{proof}
-Theorem~\ref{thm:nine-spacing} gives the zero count. To count all colorings at $q=16s$, let $W_h$ be the legal nine-color words on $h$ consecutive columns. With $k=9$ and $\rho_i=i$, recurrence~\eqref{eq:local-branch} gives
+Equation~\eqref{eq:sharp-nine} gives the zero counts. For $q=3,4,8$, put $D=2+\lfloor q/2\rfloor$, the diameter. For $U\subseteq V_q$ let $\mathcal I_i(U)$ consist of the subsets of $U$ with all mutual distances greater than $i$, including the empty set. The number $F_i(U)$ of completions using colors $i,\ldots,9$ satisfies
+\[
+ F_i(U)=\sum_{S\in\mathcal I_i(U)}F_{i+1}(U\setminus S)\quad(i<D),\qquad
+ F_D(U)=(10-D)_{|U|}.
+\]
+Here $(a)_b=a!/(a-b)!$ for $b\le a$, and zero otherwise. The recurrence chooses the entire $i$-class. At the boundary each remaining color can be used at most once. Evaluating $F_1(V_q)$ gives the first three entries. To count periodic colorings for $q\ge10$ and determine the first color on the infinite cylinder, let $W_h$ be the legal nine-color words on $h$ consecutive columns. With $k=9$ and $\rho_i=i$, recurrence~\eqref{eq:local-branch} gives
 \[
 \begin{aligned}
  (|W_h|)_{h=1}^{5}&=(3\,136,\ 855\,120,\ 10\,202\,520,\ 16\,799\,040,\ 12\,301\,920),\\
@@ -38,7 +50,7 @@ The successive counts are
   &1\,440,\ 1\,248,\ 1\,120,\ 992,\ 800,\ 800).
  \end{aligned}
 \]
-Enumeration gives $\min_{v\in H_5,\,1\le j\le9}|\{r:v_j(r)=1\}|=2$. Each column has at most two ones and adjacent columns have disjoint first-color masks. Thus color one occupies one full checkerboard in every bi-infinite coloring.
+Enumeration gives $\min_{v\in H_5,\,1\le j\le9}|\{r:v_j(r)=1\}|=2$. Each column has at most two ones and adjacent columns have disjoint first-color masks. The masks therefore alternate between $\{0,2\}$ and $\{1,3\}$ on all integer columns, proving \eqref{eq:cyl-checker}.
 
 For each cyclic strongly connected component $C$ of the stabilized graph $H_{10}=H_{11}$, let $M_C$ be its internal adjacency matrix. Fix a root and a directed path of length $h(v)$ from it to each $v$. Put
 \[
@@ -54,7 +66,7 @@ Summing the differences on a closed walk of length $\ell$ gives $\ell$, so $g_C\
 \]
 Each labeled periodic coloring is a closed $q$-step walk with a distinguished starting window. In the table $T_C^2=a_CT_C$ implies $T_C^s=a_C^{s-1}T_C$, with $a_C\in\{1,4\}$. Therefore
 \begin{align}
- |\mathcal A_9(G_q)|&=\sum_C\tr(M_C^q)=0 &&(16\nmid q),\notag\\
+ |\mathcal A_9(G_q)|&=\sum_C\tr(M_C^q)=0 &&(q\ge10,\ 16\nmid q),\notag\\
  |\mathcal A_9(G_{16s})|&=32\cdot16+8\cdot64\cdot4^{s-1}
    =8(64+16\cdot4^s) &&(s\ge1). \label{eq:nine-count}
 \end{align}
