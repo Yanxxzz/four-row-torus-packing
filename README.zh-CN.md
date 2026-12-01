@@ -2,6 +2,8 @@
 
 **王嘉昊（Wang Jia Hao）** · [中文论文](pdf/paper-zh.pdf) · [英文论文](pdf/paper-en.pdf) · [Lean 形式证明](lean/) · [English](README.md) · [版本下载](https://github.com/Yanxxzz/four-row-torus-packing/releases/tag/v1.2.0)
 
+[下载完整投稿材料](https://github.com/Yanxxzz/four-row-torus-packing/releases/download/v1.2.0/four-row-tori-submission-v1.2.0.zip) · [文件用途、arXiv 填报与论文导读](submission/README.md)
+
 在四行、$q$ 列的格子中填正整数，上下相接，左右也相接。如果两格都填 $i$，那么沿网格从一格走到另一格至少需要 $i+1$ 步。这篇论文确定了每个列数 $q\ge3$ 所需的最小数字上限 $f(q)$。
 
 | $q\ge31$ 的列数 | $f(q)$ |

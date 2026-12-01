@@ -2,6 +2,8 @@
 
 **Wang Jia Hao** · [Paper (PDF)](pdf/paper-en.pdf) · [中文论文](pdf/paper-zh.pdf) · [Lean proofs](lean/) · [中文说明](README.zh-CN.md) · [Versioned downloads](https://github.com/Yanxxzz/four-row-torus-packing/releases/tag/v1.2.0)
 
+[Complete submission package](https://github.com/Yanxxzz/four-row-torus-packing/releases/download/v1.2.0/four-row-tori-submission-v1.2.0.zip) · [File guide and arXiv submission details](submission/README.md)
+
 How large a label is necessary on a four-row grid when opposite sides are joined and two vertices labeled $i$ must be more than $i$ steps apart? This repository gives the exact answer for every width $q\ge3$, together with optimal colorings and programs for the computer-assisted parts of the proof.
 
 ## Classification
